@@ -1,14 +1,14 @@
 # Numbers for the default checks (data/checks-default.yaml), from this court's rules.md and typst/params.typ.
-# NOT YET VERIFIED against the rule text (rules.md, "Status"); they state what the template sets.
+# High Court Rules 2016 (version as at 4 September 2026), cited per row in rules.md.
 font:
   typst_family: "Liberation Serif"
   pdf_prefix: "LiberationSerif"
-  size_pt: 12                 # FORM-003
+  size_pt: 12                 # NZHC-FORM-003: no rule sets a size; the template's 12 pt
 params:
-  page_width_pt: 595.276      # FORM-001: A4, 210 x 297 mm
+  page_width_pt: 595.276      # NZHC-FORM-001: A4 (HCR r 5.3(2))
   page_height_pt: 841.89       # pdfinfo prints A4 as "595.276 x 841.89"
-  margin_left_pt: 127.56      # FORM-002: 45 mm
+  margin_left_pt: 148.82      # NZHC-FORM-002: 52.5 mm, one-quarter of the width of A4 (HCR r 5.5(1))
   margin_right_pt: 70.87      # FORM-002: 25 mm
   margin_top_pt: 70.87        # FORM-002: 25 mm
   margin_bottom_pt: 70.87     # FORM-002: 25 mm (the page number sits below it, in the footer)
-  cover_pages: 1              # FORM-007: the first page (front sheet) is unnumbered; page 2 prints 2
+  cover_pages: 1              # NZHC-FORM-007: the cover sheet is unnumbered and the next page prints 1 (HCR r 5.7)

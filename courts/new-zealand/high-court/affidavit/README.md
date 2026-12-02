@@ -1,9 +1,8 @@
 # High Court: affidavit
 
-Sworn or affirmed evidence: the deponent's opening line, numbered paragraphs, the jurat with the last paragraph kept on its page, and one exhibit note page per exhibit (`deponent`, `oath`, `jurat`, `exhibits` in the header).
+In the first person, with the deponent's full name, place of residence and occupation (r 9.76(1)); the jurat with the taker's statement of date, place and qualification (r 9.76(3)), the last paragraph kept on its page; initials boxes on each earlier page (r 9.76(4)); an exhibit note page per exhibit (r 9.77).
 
-> **Not verified.** The layout follows New Zealand practice; the numbers and standing words have not yet been
-> checked against the rule text. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Checked against the High Court Rules 2016** (version as at 4 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The rules set no typeface, size or spacing; those are conventions. The words of the oath, affirmation and jurat are not yet checked against the Oaths and Declarations Act 1957.
 
 | Path | What |
 |---|---|

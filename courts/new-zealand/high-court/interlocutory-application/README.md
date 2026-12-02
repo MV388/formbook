@@ -1,9 +1,8 @@
 # High Court: interlocutory application on notice
 
-Addressed to the Registrar and the other parties (`to:`): the orders sought, the grounds of each, the rules relied on and the supporting affidavits, signed; a schedule after the signature (`[signature]` marker, then a lettered `1)` list).
+Form G 31 (r 7.19): addressed to the Registrar and the parties to be served (`to:`), the orders sought, the grounds of each, and the rules or decisions relied on; signed; a schedule after the signature (`[signature]` marker, then a lettered `1)` list). The cover sheet carries only what r 5.10 allows.
 
-> **Not verified.** The layout follows New Zealand practice; the numbers and standing words have not yet been
-> checked against the rule text. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Checked against the High Court Rules 2016** (version as at 4 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The rules set no typeface, size or spacing; those are conventions.
 
 | Path | What |
 |---|---|

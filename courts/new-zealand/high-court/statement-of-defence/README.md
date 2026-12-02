@@ -1,9 +1,8 @@
 # High Court: statement of defence
 
-A defendant's answer to the statement of claim, paragraph by paragraph (admits, denies, does not know), with any affirmative defence, signature and address-for-service memorandum.
+A defendant's answer to the statement of claim, admitting or denying each allegation, with any affirmative defence (r 5.48), signature and the form G 10 memorandum (r 5.44).
 
-> **Not verified.** The layout follows New Zealand practice; the numbers and standing words have not yet been
-> checked against the rule text. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Checked against the High Court Rules 2016** (version as at 4 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The rules set no typeface, size or spacing; those are conventions.
 
 | Path | What |
 |---|---|

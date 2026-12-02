@@ -34,7 +34,7 @@ signature:
 
 1. The appellant (**the Trust**) owns a reserve on the shore of the Waitematā Harbour. The respondent (**Kererū**) owns the neighbouring block, which it proposes to develop with 140 dwellings. Kererū's block is burdened by a land covenant registered in 1974 for the benefit of the reserve (**the Covenant**).
 
-1. The High Court held that the Covenant does not prevent the development, because its prohibition of "any building other than a dwellinghouse" permits any number of dwellinghouses.[^1] The Trust says that reading is wrong. Read as a whole, and in the light of the purpose evident from its text and the circumstances known to both parties in 1974, the Covenant permits one dwellinghouse on each of the four lots then shown on the deposited plan.
+1. The High Court held that the Covenant does not prevent the development, because its prohibition of "any building other than a dwellinghouse" permits any number of dwellinghouses.[^1] The Trust says that reading is wrong. Read as a whole, and in the light of the purpose evident from its text and the circumstances known to both parties in 1974, the Covenant permits 1 dwellinghouse on each of the 4 lots then shown on the deposited plan.
 
 1. The issues on the appeal are:
 
@@ -46,21 +46,21 @@ signature:
 
 # Facts
 
-1. The facts are not in dispute and are summarised in the judgment.[^2] Three are important to the appeal.
+1. The facts are not in dispute and are summarised in the judgment.[^2] Of them, 3 are important to the appeal.
 
-1. First, the Covenant was granted as a condition of the 1974 subdivision consent, which divided the original block into four lots and recorded the council's concern that "the character of the foreshore reserve be maintained by low density residential use".[^3]
+1. First, the Covenant was granted as a condition of the 1974 subdivision consent, which divided the original block into 4 lots and recorded the council's concern that "the character of the foreshore reserve be maintained by low density residential use".[^3]
 
 1. Second, clause 2 of the Covenant provides:
 
    > The Covenantor shall not erect or permit to be erected on the Land any building other than a dwellinghouse together with the usual outbuildings, and shall not use the Land or permit it to be used for any purpose other than private residential purposes.
 
-1. Third, the Covenant runs with the land and was registered against all four lots, which Kererū acquired in 2025.
+1. Third, the Covenant runs with the land and was registered against all 4 lots, which Kererū acquired in 2025.
 
 # Issue 1: the meaning of "a dwellinghouse"
 
 1. The Judge treated the words "other than a dwellinghouse" as words of description only.[^4] That approach gives no work to the indefinite article, and no work to the words "together with the usual outbuildings", which assume a single residence on each lot with its garage and sheds.
 
-1. The ordinary approach to interpretation applies to a registered covenant, subject to the limits on extrinsic material that follow from its being on a public register.[^5] The text of clause 2, read with the plan to which it refers, points to one dwellinghouse on each lot.
+1. The ordinary approach to interpretation applies to a registered covenant, subject to the limits on extrinsic material that follow from its being on a public register.[^5] The text of clause 2, read with the plan to which it refers, points to 1 dwellinghouse on each lot.
 
 # Issue 2: the subdivision consent
 
@@ -72,7 +72,7 @@ signature:
 
 # Relief
 
-1. The Trust asks that the appeal be allowed, that the declaration made in the High Court be set aside, and that a declaration be made that the Covenant permits no more than one dwellinghouse on each of the four lots shown on the 1974 plan, with costs.
+1. The Trust asks that the appeal be allowed, that the declaration made in the High Court be set aside, and that a declaration be made that the Covenant permits no more than 1 dwellinghouse on each of the 4 lots shown on the 1974 plan, with costs.
 
 [^1]: *Kererū Developments Ltd v Waitematā Hapori Trust* [2027] NZHC 9999 (the judgment) at [48].
 

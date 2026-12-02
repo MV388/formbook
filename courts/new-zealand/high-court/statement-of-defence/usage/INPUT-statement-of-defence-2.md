@@ -24,12 +24,12 @@ signature:
   name: Hemi Walker
   role: Solicitor for the first defendant
 address_for_service:
-  filed_by: Hemi Walker, solicitor for the first defendant, of Pōhutukawa Legal
   party: the first defendant
+  solicitor: Hemi Walker
+  firm: Pōhutukawa Legal
   address: 88 Victoria Street, Hamilton 3204
-  alternatives:
-    - posted to the solicitor at PO Box 4321, Hamilton 3240
-    - emailed to the solicitor at hemi@pohutukawa.example
+  po_box: PO Box 4321, Hamilton 3240
+  email: hemi@pohutukawa.example
 ---
 
 The first defendant (**Tītoki**) by its solicitor says in answer to the statement of claim dated 2 December 2026:

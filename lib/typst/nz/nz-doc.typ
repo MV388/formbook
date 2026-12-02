@@ -18,25 +18,26 @@
 // Court names
 // ---------------------------------------------------------------------------------------------------------
 
-// High Court registries and District Court places: English name -> te reo Māori name, as the courts' own
-// judgment headings print them (courts/new-zealand/README.md, "Te reo Māori court names"). A filer can override any entry
-// with `registry_mi:` (High Court) or `place_mi:` (District Court) in the frontmatter.
+// High Court registries: English name -> te reo Māori name, as High Court Rules 2016, Schedule 1, form G 1
+// sets them out (r 5.11(1)(b)), version as at 4 September 2026. The District Court uses the same table until
+// its own names are verified. A filer can override any entry with `registry_mi:` (High Court) or `place_mi:`
+// (District Court) in the frontmatter.
 #let place-names-mi = (
   "Auckland": "Tāmaki Makaurau",
   "Wellington": "Te Whanganui-a-Tara",
   "Christchurch": "Ōtautahi",
   "Hamilton": "Kirikiriroa",
   "Tauranga": "Tauranga Moana",
-  "Rotorua": "Rotorua-nui-a-Kahumatamomoe",
+  "Rotorua": "Te Rotorua-nui-a-Kahumatamomoe",
   "Napier": "Ahuriri",
   "Palmerston North": "Te Papaioea",
   "Whanganui": "Whanganui",
   "New Plymouth": "Ngāmotu",
   "Nelson": "Whakatū",
-  "Blenheim": "Waiharakeke",
+  "Blenheim": "Te Waiharakeke",
   "Dunedin": "Ōtepoti",
   "Invercargill": "Waihōpai",
-  "Whangārei": "Whangārei-Terenga-Parāoa",
+  "Whangārei": "Whangārei-terenga-parāoa",
   "Gisborne": "Tūranganui-a-Kiwa",
   "Masterton": "Whakaoriori",
   "Timaru": "Te Tihi-o-Maru",
@@ -82,11 +83,14 @@
 // ---------------------------------------------------------------------------------------------------------
 
 // Defaults for every NZ doc folder. A doc folder's main.typ passes the numbers its court's rules.md
-// states (`params:`), which are merged over these. Each value here is the conservative reading recorded
-// in courts/new-zealand/README.md ("Status") until the rule text is verified.
+// states (`params:`), which are merged over these. Rule citations are to the High Court Rules 2016 (HCR),
+// version as at 4 September 2026; values with no rule are conventions (courts/new-zealand/README.md).
 #let default-params = (
-  paper: "a4",
-  margin-left: 45mm,
+  paper: "a4",                // HCR r 5.3(2)
+  margin-left: 210mm / 4,     // HCR r 5.5(1): at least one-quarter of the width of the paper
+  cover-only: false,          // HCR r 5.10(1): true for an originating document or notice of interlocutory application
+  first-page-number: 1,       // HCR r 5.7(2)-(3): the cover sheet is not numbered; the next page is 1
+  initials: false,            // HCR r 9.76(4): affidavits, a space for the deponent's and taker's initials
   margin-right: 25mm,
   margin-top: 25mm,
   margin-bottom: 25mm,
@@ -244,6 +248,8 @@
     if type(names) == str { names = (names,) }
     let cell = {
       text(weight: "bold", names.map(n => upper(n)).join(linebreak()))
+      // HCR r 5.11(1)(g), form G 1: a statement of claim gives each party's place of residence and occupation
+      if "description" in party { linebreak(); inl(party.description) }
       if "role" in party { linebreak(); inl(party.role) }
     }
     rows.push((text(weight: "bold", upper(label)), cell))
@@ -263,8 +269,17 @@
       text(weight: "bold", inl(meta.subtitle))
     }
     v(8pt)
-    if "date" in meta { [#date-label #meta.date] } else { [#date-label #box(width: 40mm, repeat[\_])] }
-    for l in meta.at("cover_lines", default: ()) { linebreak(); inl(l) }
+    // HCR r 5.10(1)(a): the cover sheet of an originating document or notice of interlocutory application
+    // includes only the heading, the description, the next event date, the assigned Judge and the r 5.16
+    // details, so it carries no date line and no other lines.
+    let lines = ()
+    if not p.cover-only {
+      lines.push(if "date" in meta [#date-label #meta.date] else [#date-label #box(width: 40mm, repeat[\_])])
+    }
+    if "next_event" in meta { lines.push([Next event date: #inl(meta.next_event)]) }
+    if "judge" in meta { lines.push([Judicial officer: #inl(meta.judge)]) }
+    if not p.cover-only { lines += meta.at("cover_lines", default: ()).map(inl) }
+    lines.join(linebreak())
   })
   v(6pt)
   line(length: 100%, stroke: 0.6pt)
@@ -289,6 +304,11 @@
 }
 
 #let front-sheet(court, meta, p) = {
+  if p.cover-only {
+    for k in ("cover_lines", "certificate") {
+      if k in meta { panic("nz-document: `" + k + "` is not allowed on this cover sheet (HCR r 5.10(1)(a): heading, description, next event date, Judge and r 5.16 details only); use `next_event:` and `judge:`") }
+    }
+  }
   single(p, {
     grid(
       columns: (1fr, auto),
@@ -320,7 +340,7 @@
   if type(sigs) == dictionary { sigs = (sigs,) }
   let date = meta.at("signature_date", default: meta.at("date", default: none))
   block(breakable: false, width: 100%, above: p.pitch + p.para-gap, single(p, {
-    if date != none and meta.at("signature_dated", default: true) [Dated #date]
+    if date != none and meta.at("signature_dated", default: true) [#meta.at("signature_date_label", default: "Dated") #date]
     v(2.2 * p.single-pitch)
     grid(
       columns: if sigs.len() == 1 { (1fr, 75mm) } else { sigs.map(_ => 1fr) },
@@ -337,24 +357,41 @@
   }))
 }
 
-/// `address_for_service:` filed_by, party, address, alternatives (list).
+/// The memorandum at the end of the first document a party files: HCR r 5.44, in the words of
+/// Schedule 1 form G 10. `address_for_service:` party ("the plaintiff"), address, and
+///   - Statement A (party in person): no `solicitor`;
+///   - Statement B: `solicitor`, `firm`;
+///   - Statement C: also `postal_address` and `agent` (a solicitor's agent in the proceeding);
+/// and any of `po_box`, `dx`, `fax`, `email` by which service will be accepted (r 5.44(1)(e)).
 #let service-block(meta, p) = {
   if "address_for_service" not in meta { return }
   let a = meta.address_for_service
   let party = need(a, "party")
+  let solicitor = a.at("solicitor", default: none)
+  let statement-c = "agent" in a
+  let who = if solicitor == none { "the party" } else { "the solicitor" }
   block(breakable: false, width: 100%, above: 2 * p.pitch, single(p, {
     line(length: 100%, stroke: 0.6pt)
     v(4pt)
-    [This document is filed by #inl(need(a, "filed_by")). ]
+    if solicitor == none {
+      [This document is filed by #party in person. ]
+    } else if statement-c {
+      [This document is filed by #inl(solicitor), solicitor for #party, of the firm #inl(need(a, "firm")), whose postal address is #inl(need(a, "postal_address")). ]
+    } else {
+      [This document is filed by #inl(solicitor), solicitor for #party, of the firm #inl(need(a, "firm")). ]
+    }
     [The address for service of #party is #inl(need(a, "address")).]
-    let alts = a.at("alternatives", default: ())
+    if statement-c { parbreak(); [The solicitor's agent in the proceeding is #inl(a.agent).] }
+    let alts = ()
+    if "po_box" in a { alts.push([posted to #who at #inl(a.po_box)]) }
+    if "dx" in a { alts.push([left for #who at a document exchange for direction to #inl(a.dx)]) }
+    if "fax" in a { alts.push([transmitted to #who by fax to #inl(a.fax)]) }
+    if "email" in a { alts.push([emailed to #who at #inl(a.email)]) }
     if alts.len() > 0 {
       parbreak()
-      [Documents for service on #party may be left at that address for service or may be—]
-      let items = alts.enumerate().map(((i, x)) => {
-        let tail = if i < alts.len() - 2 { ";" } else if i == alts.len() - 2 { "; or" } else { "." }
-        [#inl(x)#tail]
-      })
+      let on = if statement-c { "the party" } else { "the filing party" }
+      [Documents for service on #on may be left at that address for service or may be—]
+      let items = alts.enumerate().map(((i, x)) => [#x#if i < alts.len() - 1 [; or] else [.]])
       enum(numbering: "(a)", indent: 6mm, body-indent: 4mm, spacing: 4pt, ..items)
     }
   }))
@@ -381,6 +418,7 @@
     columns: (1fr, 1fr),
     column-gutter: 12mm,
     {
+      [#metadata("jurat") <nz-jurat>]
       [#text(weight: "bold", jurat-word(meta)) at #inl(need(j, "place")) #inl(need(j, "when")) before me:]
       v(2.5 * p.single-pitch)
       line(length: 90%, stroke: 0.6pt)
@@ -421,15 +459,12 @@
   }
 }
 
-/// "To: ... / And to: ..." lines of an application or notice.
+/// The addressees of an interlocutory application, as forms G 31 and G 32 set them out (HCR r 7.19(4)):
+/// "To the Registrar of the High Court at <place>", then "and" / "To <party>" for each other addressee.
 #let addressees-block(meta, p) = {
   let to = meta.at("to", default: ())
   if to.len() == 0 { return }
-  single(p, grid(
-    columns: (22mm, 1fr),
-    row-gutter: p.single-pitch - p.size + 4pt,
-    ..to.enumerate().map(((i, t)) => (text(weight: "bold", if i == 0 [To:] else [And to:]), inl(t))).flatten(),
-  ))
+  single(p, to.enumerate().map(((i, t)) => if i == 0 [To #inl(t)] else [and \ To #inl(t)]).join(linebreak()))
   v(p.pitch)
 }
 
@@ -450,8 +485,16 @@
   set page(
     paper: p.paper,
     margin: (left: p.margin-left, right: p.margin-right, top: p.margin-top, bottom: p.margin-bottom),
-    // page numbers from page 2: the front sheet is page 1 and is not numbered
-    footer: context if here().page() > 1 { align(center, text(size: p.size, counter(page).display())) },
+    // HCR r 5.7(2)-(3): the cover sheet is not numbered; the pages after it are numbered from 1.
+    // HCR r 9.76(4): an affidavit's pages between the cover sheet and the taker's statement are initialled
+    // by the deponent and the taker: two empty boxes at the right of the footer (graphics, no text).
+    footer: context if here().page() > 1 {
+      align(center, text(size: p.size, counter(page).display()))
+      let j = query(<nz-jurat>)
+      if p.initials and j.len() > 0 and here().page() < j.first().location().page() {
+        place(right + horizon, stack(dir: ltr, spacing: 3mm, ..range(2).map(_ => rect(width: 14mm, height: 9mm, stroke: 0.5pt))))
+      }
+    },
     footer-descent: 40%,
   )
   // A fixed 1 em line box (0.8 above the baseline, 0.2 below), so `pitch - size` is exactly the leading.
@@ -503,6 +546,7 @@
   // ---- page 1
   front-sheet(court, meta, p)
   pagebreak()
+  counter(page).update(p.first-page-number)
 
   // ---- body
   if kind == "affidavit" { deponent-line(meta, p) }

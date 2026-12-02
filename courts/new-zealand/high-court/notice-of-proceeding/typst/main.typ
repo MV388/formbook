@@ -4,9 +4,9 @@
 #import "/lib/typst/nz/nz-doc.typ": nz-document, split-frontmatter
 #import "/courts/new-zealand/high-court/typst/params.typ": params
 
-// Typeface: none confirmed in the rules yet (../../rules.md, FORM-003, unverified); Liberation Serif has Times New Roman's metrics.
+// Typeface: the High Court Rules 2016 name none (../../rules.md, NZHC-FORM-003); Liberation Serif has Times New Roman's metrics.
 #let font-family = "Liberation Serif"
 
-#let src = read("/" + sys.inputs.at("sample", default: "courts/new-zealand/high-court/synopsis-of-submissions/usage/INPUT-synopsis-of-submissions-2.md"))
+#let src = read("/" + sys.inputs.at("sample", default: "courts/new-zealand/high-court/notice-of-proceeding/usage/INPUT-notice-of-proceeding-2.md"))
 #let (meta, body) = split-frontmatter(src)
-#nz-document(meta, body, court: "high-court", kind: "submissions", font: font-family, params: params)
+#nz-document(meta, body, court: "high-court", kind: "application", font: font-family, params: (..params, cover-only: true))  // HCR r 5.10(1)

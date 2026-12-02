@@ -22,12 +22,12 @@ signature:
   name: Hemi Walker
   role: Solicitor for the plaintiff
 address_for_service:
-  filed_by: Hemi Walker, solicitor for the plaintiff, of Pōhutukawa Legal
   party: the plaintiff
+  solicitor: Hemi Walker
+  firm: Pōhutukawa Legal
   address: 88 Victoria Street, Hamilton 3204
-  alternatives:
-    - posted to the solicitor at PO Box 4321, Hamilton 3240
-    - emailed to the solicitor at hemi@pohutukawa.example
+  po_box: PO Box 4321, Hamilton 3240
+  email: hemi@pohutukawa.example
 ---
 
 The plaintiff by its solicitor says:
@@ -40,7 +40,7 @@ The plaintiff by its solicitor says:
 
 # The contract
 
-1. By a written quotation dated 3 February 2027, accepted by Mr Rēweti on 6 February 2027 (the **Contract**), Kawakawa agreed to carry out the plumbing and drainage work for three houses Mr Rēweti was building at Leamington, Cambridge, for a price of $96,450 plus GST.
+1. By a written quotation dated 3 February 2027, accepted by Mr Rēweti on 6 February 2027 (the **Contract**), Kawakawa agreed to carry out the plumbing and drainage work for 3 houses Mr Rēweti was building at Leamington, Cambridge, for a price of $96,450 plus GST.
 
 1. It was a term of the Contract that Kawakawa would invoice monthly for work completed and that each invoice was payable on the 20th of the month following the month of the invoice.
 
@@ -67,7 +67,7 @@ The plaintiff by its solicitor says:
 
 1) judgment for $79,637.25;
 
-1) interest under the Interest on Money Claims Act 2016 from the due date of each unpaid invoice to the date of judgment; and
+1) interest under the Interest on Money Claims Act 2016, at the rate calculated under that Act, from the due date of each unpaid invoice to the date of judgment; and
 
 1) costs.
 

@@ -10,7 +10,7 @@ parties:
   - names: [HARAKEKE COLD STORAGE LIMITED]
     role: Second Defendant
 title: Affidavit of Mere Hēnare
-subtitle: in support of application for particular discovery
+subtitle: in support of the plaintiff's application for particular disclosure
 date_label: Affirmed
 date: 2 March 2027
 deponent:
@@ -33,6 +33,8 @@ foot:
       - Aroha Ngata
       - Harbour Law Limited
       - PO Box 1234, Auckland 1140
+      - DX CP99999, Auckland
+      - "T: 09 000 0001"
       - "E: aroha.ngata@harbourlaw.example"
 ---
 
@@ -40,7 +42,7 @@ foot:
 
 # The fruit probes
 
-1. Under clause 7.3 of the Carriage Agreement, each vehicle Tītoki used to carry Kōwhai's fruit was to be fitted with a probe inserted into one carton of fruit in each consignment. A copy of clause 7 of the Carriage Agreement is now produced and marked **"MH-1"**.
+1. Under clause 7.3 of the Carriage Agreement, each vehicle Tītoki used to carry Kōwhai's fruit was to be fitted with a probe inserted into 1 carton of fruit in each consignment. A copy of clause 7 of the Carriage Agreement is now produced and marked **"MH-1"**.
 
 1. I saw the probes fitted to Tītoki's vehicles at our packhouse on several occasions in April 2026. Each probe was connected to a recorder in the cab of the vehicle.
 
@@ -50,6 +52,6 @@ foot:
 
 1. Tītoki now pleads that the temperature logs it has provided record only the temperature of the air at the return-air sensor. If that is right, the probe records are the best evidence of the temperature of the fruit itself.
 
-1. Tītoki's affidavit of documents, sworn on 10 February 2027, does not list any probe records or any calibration records.
+1. Tītoki's affidavit for disclosure, sworn on 10 February 2027, does not list any probe records or any calibration records.
 
 1. I believe, for the reasons above, that those records are or have been in Tītoki's control.

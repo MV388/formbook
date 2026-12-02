@@ -9,7 +9,7 @@ parties:
 title: Application for leave to appeal
 date: 14 March 2028
 to:
-  - The Registrar of the Supreme Court
+  - the Registrar of the Supreme Court
   - the respondent
 foot:
   - label: Counsel for the applicant
@@ -31,7 +31,7 @@ signature:
 
 1. The applicant (**Kererū**) applies for leave to appeal to the Supreme Court against the whole of the judgment of the Court of Appeal delivered on 28 February 2028 in *Waitematā Hapori Trust v Kererū Developments Ltd* [2028] NZCA 9999.
 
-1. The Court of Appeal allowed an appeal from the High Court and declared that a land covenant registered against Kererū's land permits no more than one dwellinghouse on each of four lots.
+1. The Court of Appeal allowed an appeal from the High Court and declared that a land covenant registered against Kererū's land permits no more than 1 dwellinghouse on each of 4 lots.
 
 1. The proposed grounds of appeal are that the Court of Appeal erred:
 

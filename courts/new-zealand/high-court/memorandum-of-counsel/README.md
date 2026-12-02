@@ -1,9 +1,8 @@
 # High Court: memorandum of counsel
 
-Counsel's memorandum to the Court, e.g. for a case management conference: "May it please the Court", numbered paragraphs, a proposed timetable as a table, counsel's signature.
+Counsel's memorandum to the Court, e.g. for a judicial issues conference: "May it please the Court", numbered paragraphs, a proposed timetable as a table, counsel's signature.
 
-> **Not verified.** The layout follows New Zealand practice; the numbers and standing words have not yet been
-> checked against the rule text. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Checked against the High Court Rules 2016** (version as at 4 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The rules set no typeface, size or spacing; those are conventions. The High Court's practice notes on memoranda are not yet read.
 
 | Path | What |
 |---|---|

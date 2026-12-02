@@ -10,11 +10,19 @@ parties:
   - names: [HARAKEKE COLD STORAGE LIMITED]
     role: Second Defendant
 title: Memorandum of counsel for the plaintiff
-subtitle: for case management conference on 14 April 2027
+subtitle: for judicial issues conference on 14 April 2027
 date: 7 April 2027
-cover_lines:
-  - "Judicial officer: Associate Judge Example"
+next_event: 14 April 2027, judicial issues conference
+judge: Associate Judge Example
 foot:
+  - label: Solicitor acting
+    lines:
+      - Aroha Ngata
+      - Harbour Law Limited
+      - PO Box 1234, Auckland 1140
+      - DX CP99999, Auckland
+      - "T: 09 000 0001"
+      - "E: aroha.ngata@harbourlaw.example"
   - label: Counsel acting
     lines:
       - Rāwiri Tane KC
@@ -29,7 +37,7 @@ signature:
 
 **May it please the Court:**
 
-1. This memorandum is filed for the case management conference on 14 April 2027. Counsel for the first and second defendants have seen it in draft. Where they do not agree with a proposal, this memorandum says so.
+1. This memorandum is filed for the judicial issues conference on 14 April 2027. Counsel for the first and second defendants have seen it in draft. Where they do not agree with a proposal, this memorandum says so.
 
 # Pleadings
 
@@ -37,9 +45,9 @@ signature:
 
 1. The plaintiff intends to file an amended statement of claim, to plead the first defendant's affirmative defence of limited carrier's risk to issue, by 30 April 2027. The defendants consent to leave being granted.
 
-# Discovery
+# Disclosure
 
-1. The plaintiff's application for particular discovery against the first defendant, filed on 3 March 2027, is opposed. The parties ask that it be set down for a half-day hearing on the first available date after 1 June 2027.
+1. The plaintiff's application for particular disclosure against the first defendant, filed on 3 March 2027, is opposed. The parties ask that it be set down for a half-day hearing on the first available date after 1 June 2027.
 
 # Proposed timetable
 
@@ -55,4 +63,4 @@ signature:
 
 1. The first defendant does not agree to the date proposed for its briefs of evidence and will ask for 26 November 2027.
 
-1. The parties estimate that the trial will take eight days, and ask that a further case management conference be allocated after the briefs of evidence are exchanged.
+1. The parties estimate that the trial will take 8 days, and ask that a case management conference be allocated after the briefs of evidence are exchanged.

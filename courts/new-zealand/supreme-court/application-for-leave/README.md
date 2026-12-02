@@ -2,8 +2,7 @@
 
 Addressed to the Registrar and the respondent: the decision appealed against, the proposed grounds, and why it is necessary in the interests of justice for the Court to hear the appeal (Senior Courts Act 2016, s 74), signed.
 
-> **Not verified.** The layout follows New Zealand practice; the numbers and standing words have not yet been
-> checked against the rule text. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Not verified.** This court's own rules have not been read; it uses the High Court's margin and page numbering as a stand-in. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
 
 | Path | What |
 |---|---|

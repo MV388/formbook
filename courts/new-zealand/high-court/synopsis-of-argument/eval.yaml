@@ -1,0 +1,5 @@
+# HCR r 7.39(4): the general nature of the case, the chronology and the principal submissions (r 7.39(3)(a)-(c))
+# must not exceed 10 pages. DEF-LEN-001 counts every page, so the limit here is the unnumbered cover sheet plus
+# 10 (NZHC-CONT-006); a synopsis whose signature runs past page 11 must be counted by hand.
+params:
+  page_limit: 11

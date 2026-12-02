@@ -1,2 +1,2 @@
 PASS
-f1a5c398070da524ff5f3acc4943ca6535d6afa413a0b1b706fd81e654ae3a26  usage/OUTPUT-statement-of-claim-2.typst.pdf
+a6a170819f1ea22b0b5a009f76768a26eb66afdfc65eaf7b58d9a685cd44be62  usage/OUTPUT-statement-of-claim-2.typst.pdf

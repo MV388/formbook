@@ -1,9 +1,8 @@
 # Supreme Court: submissions
 
-Submissions on an appeal for which leave has been granted: front sheet with an optional publication certificate, the approved question, argument, relief, footnoted citations, counsel's signature.
+Submissions on an appeal for which leave has been granted: cover sheet with an optional publication certificate, the approved question, argument, relief, footnoted citations, counsel's signature.
 
-> **Not verified.** The layout follows New Zealand practice; the numbers and standing words have not yet been
-> checked against the rule text. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Not verified.** This court's own rules have not been read; it uses the High Court's margin and page numbering as a stand-in. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
 
 | Path | What |
 |---|---|

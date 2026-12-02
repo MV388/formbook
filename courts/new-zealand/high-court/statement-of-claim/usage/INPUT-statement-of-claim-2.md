@@ -1,15 +1,21 @@
 ---
 # Fictional sample: every party, fact and person is invented. Replace all of it.
+# High Court Rules 2016: the heading follows form G 1 (r 5.11), each party with its place of residence and
+# occupation (r 5.11(1)(g)); the cover sheet carries only what r 5.10(1) allows, so `date` is used by the
+# signature block, not printed on the cover.
 registry: Auckland
 file_number: CIV-2026-404-001234
 parties:
   - names: [KŌWHAI ORCHARDS LIMITED]
+    description: a company having its registered office at Hastings, orchardist and fruit exporter
     role: Plaintiff
   - names: [TĪTOKI FREIGHT LIMITED]
+    description: a company having its registered office at Auckland, refrigerated road carrier
     role: First Defendant
   - names: [HARAKEKE COLD STORAGE LIMITED]
+    description: a company having its registered office at Tauranga, coolstore operator
     role: Second Defendant
-title: Statement of claim
+title: Statement of claim of the plaintiff
 date: 2 December 2026
 foot:
   - label: Solicitor acting
@@ -18,6 +24,7 @@ foot:
       - Harbour Law Limited
       - Level 3, 12 Quay Street, Auckland 1010
       - PO Box 1234, Auckland 1140
+      - DX CP99999, Auckland
       - "T: 09 000 0001"
       - "E: aroha.ngata@harbourlaw.example"
   - label: Counsel acting
@@ -31,13 +38,13 @@ signature:
   name: Aroha Ngata
   role: Solicitor for the plaintiff
 address_for_service:
-  filed_by: Aroha Ngata, solicitor for the plaintiff, of Harbour Law Limited
   party: the plaintiff
+  solicitor: Aroha Ngata
+  firm: Harbour Law Limited
   address: Level 3, 12 Quay Street, Auckland 1010
-  alternatives:
-    - posted to the solicitor at PO Box 1234, Auckland 1140
-    - left for the solicitor at a document exchange for direction to DX CP99999, Auckland
-    - emailed to the solicitor at aroha.ngata@harbourlaw.example
+  po_box: PO Box 1234, Auckland 1140
+  dx: DX CP99999, Auckland
+  email: aroha.ngata@harbourlaw.example
 ---
 
 The plaintiff by its solicitor says:
@@ -68,9 +75,9 @@ The plaintiff by its solicitor says:
 
 1. On delivery to Harakeke the fruit in 19 of the Consignments (the **Damaged Consignments**) was found to have:
 
-   1. internal browning consistent with exposure to temperatures above 2°C for a period of more than six hours; and
+   1. internal browning consistent with exposure to temperatures above 2°C for a period of more than 6 hours; and
 
-   1. in the case of seven of the Damaged Consignments, freezing injury consistent with exposure to temperatures below −1°C.
+   1. in the case of 7 of the Damaged Consignments, freezing injury consistent with exposure to temperatures below −1°C.
 
 1. The temperature logs produced by Tītoki for the Damaged Consignments record cargo space temperatures:
 
@@ -93,7 +100,7 @@ The plaintiff by its solicitor says:
 
 1) damages of $1,284,600 or such other sum as the Court may assess;
 
-1) interest under the Interest on Money Claims Act 2016; and
+1) interest under the Interest on Money Claims Act 2016, at the rate calculated under that Act, from 21 April 2026 until judgment; and
 
 1) costs.
 
@@ -116,7 +123,7 @@ The plaintiff by its solicitor says:
 
 1) damages of $212,300 or such other sum as the Court may assess;
 
-1) interest under the Interest on Money Claims Act 2016; and
+1) interest under the Interest on Money Claims Act 2016, at the rate calculated under that Act, from 6 May 2026 until judgment; and
 
 1) costs.
 

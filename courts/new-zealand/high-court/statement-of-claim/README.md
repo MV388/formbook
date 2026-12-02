@@ -1,9 +1,8 @@
 # High Court: statement of claim
 
-The pleading that, with a notice of proceeding, starts a civil proceeding: parties, facts, causes of action under headings, the relief claimed after each as a lettered `1)` list, signature, and the address-for-service memorandum.
+The document that starts a proceeding (r 5.25): the heading in form G 1 with each party's place of residence and occupation (r 5.11), a cover sheet carrying only what r 5.10 allows, numbered paragraphs, the relief after each cause of action as a lettered `1)` list (r 5.27), interest with its basis and rate (r 5.26(c)), signature, and the form G 10 memorandum (r 5.44). File it with a [notice of proceeding](../notice-of-proceeding).
 
-> **Not verified.** The layout follows New Zealand practice; the numbers and standing words have not yet been
-> checked against the rule text. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Checked against the High Court Rules 2016** (version as at 4 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The rules set no typeface, size or spacing; those are conventions.
 
 | Path | What |
 |---|---|
