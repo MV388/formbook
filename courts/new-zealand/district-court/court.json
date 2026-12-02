@@ -1,0 +1,14 @@
+{
+  "alias": "nzdc",
+  "courtlistener_id": null,
+  "name": "District Court of New Zealand",
+  "level": "trial",
+  "circuit": null,
+  "state": null,
+  "path": "courts/new-zealand/district-court",
+  "status": "todo",
+  "reviewed_by": null,
+  "notes": "New Zealand. Alias is the court's medium-neutral citation abbreviation ([2026] NZDC n). Rules not yet verified against primary sources: see rules.md.",
+  "parent_alias": null,
+  "legacy_aliases": []
+}

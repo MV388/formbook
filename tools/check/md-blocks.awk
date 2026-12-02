@@ -138,7 +138,7 @@ fm == 1 {
 
 # blank line ends the current block
 line ~ /^[ \t]*$/ { flush(); next }
-line ~ /^>[ \t]*$/ { flush(); next }
+line ~ /^[ \t]*>[ \t]*$/ { flush(); next }
 
 # footnote definition
 line ~ /^\[\^[^\]]+\]:/ {
@@ -167,8 +167,8 @@ line ~ /^#{1,6}[ \t]+/ {
 }
 
 # block quote line
-line ~ /^>/ {
-  q = line; sub(/^>[ \t]?/, "", q)
+line ~ /^[ \t]*>/ {
+  q = line; sub(/^[ \t]*>[ \t]?/, "", q)
   if (bkind != "Q") { flush(); bkind = "Q" }
   # default checks: a list inside a quote is bulleted or numbered by the template; each item is its own block
   if (DEHYPHEN != "" && q ~ /^[ \t]*([-*+]|[0-9]+[.)])[ \t]+/) { flush(); bkind = "Q"; sub(/^[ \t]*([-*+]|[0-9]+[.)])[ \t]+/, "", q) }

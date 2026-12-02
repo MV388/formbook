@@ -1,0 +1,14 @@
+{
+  "alias": "nzsc",
+  "courtlistener_id": null,
+  "name": "Supreme Court of New Zealand",
+  "level": "supreme",
+  "circuit": null,
+  "state": null,
+  "path": "courts/new-zealand/supreme-court",
+  "status": "todo",
+  "reviewed_by": null,
+  "notes": "New Zealand. Alias is the court's medium-neutral citation abbreviation ([2026] NZSC n). Rules not yet verified against primary sources: see rules.md.",
+  "parent_alias": null,
+  "legacy_aliases": []
+}

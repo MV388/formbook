@@ -1,0 +1,14 @@
+# Numbers for the default checks (data/checks-default.yaml), from this court's rules.md and typst/params.typ.
+# NOT YET VERIFIED against the rule text (rules.md, "Status"); they state what the template sets.
+font:
+  typst_family: "Liberation Serif"
+  pdf_prefix: "LiberationSerif"
+  size_pt: 12                 # FORM-003
+params:
+  page_width_pt: 595.276      # FORM-001: A4, 210 x 297 mm
+  page_height_pt: 841.89       # pdfinfo prints A4 as "595.276 x 841.89"
+  margin_left_pt: 127.56      # FORM-002: 45 mm
+  margin_right_pt: 70.87      # FORM-002: 25 mm
+  margin_top_pt: 70.87        # FORM-002: 25 mm
+  margin_bottom_pt: 70.87     # FORM-002: 25 mm (the page number sits below it, in the footer)
+  cover_pages: 1              # FORM-007: the first page (front sheet) is unnumbered; page 2 prints 2

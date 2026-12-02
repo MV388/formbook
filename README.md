@@ -865,7 +865,7 @@ Regenerate with `tools/tracker.sh` (the manifest and completion logic are the Ru
 | Group | Courts | Done | Up for review | In progress | Todo | % done | % up for review | Typst pass | LaTeX pass | DOCX pass | Avg checklist % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Supreme Court of the United States | 1 | 0 | 1 | 0 | 0 | 0.0% | 100.0% | 1 | 1 | 1 | 29.0% |
-|  | 30 | 0 | 10 | 20 | 0 | 0.0% | 33.3% | 10 | 3 | 2 | 16.5% |
+|  | 34 | 0 | 14 | 20 | 0 | 0.0% | 41.1% | 14 | 3 | 2 | 16.2% |
 | Federal Circuit and feeder courts | 6 | 0 | 6 | 0 | 0 | 0.0% | 100.0% | 6 | 1 | 6 | 16.5% |
 | Military courts | 6 | 0 | 6 | 0 | 0 | 0.0% | 100.0% | 6 | 0 | 6 | 14.0% |
 | National courts and tribunals | 5 | 0 | 5 | 0 | 0 | 0.0% | 100.0% | 5 | 0 | 5 | 14.0% |
@@ -882,13 +882,13 @@ Regenerate with `tools/tracker.sh` (the manifest and completion logic are the Ru
 | Eleventh Circuit | 32 | 0 | 32 | 0 | 0 | 0.0% | 100.0% | 32 | 18 | 23 | 20.0% |
 | D.C. Circuit | 4 | 0 | 4 | 0 | 0 | 0.0% | 100.0% | 4 | 3 | 4 | 17.7% |
 | Fifth Circuit | 1 | 0 | 1 | 0 | 0 | 0.0% | 100.0% | 1 | 0 | 0 | 14.0% |
-| **Total** | 377 | 0 | 353 | 24 | 0 | 0.0% | 93.6% | 352 | 213 | 274 | 19.0% |
+| **Total** | 381 | 0 | 357 | 24 | 0 | 0.0% | 93.7% | 356 | 213 | 274 | 18.9% |
 
 Typst per doc type (a doc type is complete with template, sample, render and exemplar; it is up for review when its typst eval passes; per-doc-type rows in STATUS.md):
 
 | Group | Doc types | Template | Sample | Render | Exemplar | Typst complete | % complete | Up for review |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-|  | 17 | 17 | 17 | 17 | 17 | 17 | 100.0% | 17 |
+|  | 27 | 27 | 27 | 27 | 17 | 17 | 62.9% | 27 |
 | Supreme Court of the United States | 3 | 3 | 3 | 3 | 3 | 3 | 100.0% | 3 |
 |  | 7 | 7 | 7 | 7 | 7 | 7 | 100.0% | 7 |
 | Federal Circuit and feeder courts | 15 | 15 | 15 | 15 | 15 | 15 | 100.0% | 15 |
@@ -907,5 +907,5 @@ Typst per doc type (a doc type is complete with template, sample, render and exe
 | Eleventh Circuit | 130 | 130 | 130 | 130 | 129 | 129 | 99.2% | 130 |
 | D.C. Circuit | 14 | 14 | 14 | 14 | 14 | 14 | 100.0% | 14 |
 | Fifth Circuit | 6 | 6 | 6 | 6 | 6 | 6 | 100.0% | 6 |
-| **Total** | 1202 | 1202 | 1201 | 1201 | 1185 | 1185 | 98.5% | 1200 |
+| **Total** | 1212 | 1212 | 1211 | 1211 | 1185 | 1185 | 97.7% | 1210 |
 <!-- tracker:end -->

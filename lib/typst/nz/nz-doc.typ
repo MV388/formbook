@@ -1,0 +1,538 @@
+// New Zealand court documents: the shared layout behind every template under courts/new-zealand/.
+//
+// One function, `nz-document(meta, body, ..)`, sets a filing as New Zealand senior and District Court
+// documents are set: A4, a first page (front sheet) carrying the court's heading in English and te reo
+// Māori, the file number, the title of the proceeding (UNDER / BETWEEN / AND), the description of the
+// document and its date, and the solicitor's and counsel's details at the foot; then the body with every
+// numbered paragraph numbered consecutively through the document, and the closing blocks the document
+// type needs (signature, address for service, jurat, exhibit notes).
+//
+// Content-agnostic: every word a filer would change comes from the INPUT (YAML frontmatter + markdown).
+// The only fixed words are court names and the standing phrases of the closing blocks; each is cited in
+// courts/new-zealand/*/rules.md. Numbers that a court's rules fix are passed in `params` by the doc folder
+// (the template's main.typ), never hard-coded here.
+
+#import "@preview/cmarker:0.1.10"
+
+// ---------------------------------------------------------------------------------------------------------
+// Court names
+// ---------------------------------------------------------------------------------------------------------
+
+// High Court registries and District Court places: English name -> te reo Māori name, as the courts' own
+// judgment headings print them (courts/new-zealand/README.md, "Te reo Māori court names"). A filer can override any entry
+// with `registry_mi:` (High Court) or `place_mi:` (District Court) in the frontmatter.
+#let place-names-mi = (
+  "Auckland": "Tāmaki Makaurau",
+  "Wellington": "Te Whanganui-a-Tara",
+  "Christchurch": "Ōtautahi",
+  "Hamilton": "Kirikiriroa",
+  "Tauranga": "Tauranga Moana",
+  "Rotorua": "Rotorua-nui-a-Kahumatamomoe",
+  "Napier": "Ahuriri",
+  "Palmerston North": "Te Papaioea",
+  "Whanganui": "Whanganui",
+  "New Plymouth": "Ngāmotu",
+  "Nelson": "Whakatū",
+  "Blenheim": "Waiharakeke",
+  "Dunedin": "Ōtepoti",
+  "Invercargill": "Waihōpai",
+  "Whangārei": "Whangārei-Terenga-Parāoa",
+  "Gisborne": "Tūranganui-a-Kiwa",
+  "Masterton": "Whakaoriori",
+  "Timaru": "Te Tihi-o-Maru",
+  "Greymouth": "Māwhera",
+)
+
+#let need(meta, key, who: "nz-document") = {
+  if key not in meta { panic(who + ": missing required frontmatter field `" + key + "`") }
+  meta.at(key)
+}
+
+#let mi-name(meta, key, place) = {
+  if key in meta { return meta.at(key) }
+  if place in place-names-mi { return place-names-mi.at(place) }
+  panic("nz-document: no te reo Māori name known for `" + place + "`; give it as `" + key + ":` in the frontmatter")
+}
+
+/// The heading lines of the court, as (english: (..), maori: (..)).
+#let court-heading(court, meta) = {
+  if court == "supreme-court" {
+    (english: ("IN THE SUPREME COURT OF NEW ZEALAND",), maori: ("I TE KŌTI MANA NUI O AOTEAROA",))
+  } else if court == "court-of-appeal" {
+    (english: ("IN THE COURT OF APPEAL OF NEW ZEALAND",), maori: ("I TE KŌTI PĪRA O AOTEAROA",))
+  } else if court == "high-court" {
+    let reg = need(meta, "registry")
+    (
+      english: ("IN THE HIGH COURT OF NEW ZEALAND", upper(reg) + " REGISTRY"),
+      maori: ("I TE KŌTI MATUA O AOTEAROA", upper(mi-name(meta, "registry_mi", reg)) + " ROHE"),
+    )
+  } else if court == "district-court" {
+    let place = need(meta, "place")
+    (
+      english: ("IN THE DISTRICT COURT AT " + upper(place),),
+      maori: ("I TE KŌTI-Ā-ROHE KI " + upper(mi-name(meta, "place_mi", place)),),
+    )
+  } else {
+    panic("nz-document: unknown court `" + court + "`")
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Parameters
+// ---------------------------------------------------------------------------------------------------------
+
+// Defaults for every NZ doc folder. A doc folder's main.typ passes the numbers its court's rules.md
+// states (`params:`), which are merged over these. Each value here is the conservative reading recorded
+// in courts/new-zealand/README.md ("Status") until the rule text is verified.
+#let default-params = (
+  paper: "a4",
+  margin-left: 45mm,
+  margin-right: 25mm,
+  margin-top: 25mm,
+  margin-bottom: 25mm,
+  size: 12pt,                 // body type size
+  pitch: 20.7pt,              // body baseline-to-baseline: Word's "1.5 lines" for a 12 pt Times-metric face
+  single-pitch: 13.8pt,       // quotations, headings, front sheet, closing blocks: Word's "single"
+  para-gap: 10pt,             // extra space between paragraphs
+  footnote-size: 10pt,
+  footnote-pitch: 11.5pt,
+  foot-size: 10pt,            // solicitor/counsel details at the foot of the first page
+  title-size: 14pt,
+  label-width: 38mm,          // UNDER / BETWEEN / AND column of the title of proceeding
+  num-width: 12.5mm,          // hanging number column of a numbered paragraph
+  sub-num-width: 10mm,        // (a) and (i) columns
+  quote-indent: 12.5mm,
+  justify: true,
+)
+
+// ---------------------------------------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------------------------------------
+
+/// Inline markdown (italics, macrons, links) from a frontmatter string.
+#let inl(s) = {
+  if type(s) == content { return s }
+  cmarker.render(str(s), raw-typst: false, smart-punctuation: true, set-document-title: false)
+}
+
+/// Split "---\nyaml\n---\nbody" into (meta, body).
+#let split-frontmatter(src) = {
+  let m = src.match(regex("^---\r?\n([\\s\\S]*?)\r?\n---[ \t]*\r?\n"))
+  if m == none { panic("nz-document: the INPUT must start with a YAML frontmatter block") }
+  (yaml(bytes(m.captures.at(0))), src.slice(m.end))
+}
+
+/// Number every top-level ordered-list item of the markdown consecutively through the document, so a
+/// paragraph keeps its number across headings (a CommonMark list starts at the number its first item
+/// carries; each list after a heading would otherwise start again at 1).
+///
+/// A marker that gets wider ("1." becoming "10.") moves the item's content column right, so the
+/// item's indented lines (sub-paragraphs, quotations) are shifted by the same number of spaces and stay
+/// nested. Fenced code and `<lettered>` blocks (relief, lettered lists outside the paragraph count)
+/// are left alone.
+///
+/// Two markers, both plain markdown (the content gate reads the INPUT as written):
+///   - a top-level list numbered `1)` rather than `1.` is lettered (a), (b), (c) and its items are not
+///     numbered paragraphs (the relief claimed, the orders sought, a schedule): it is wrapped here in an
+///     internal `<lettered>` block;
+///   - a line `[signature]` places the signature block there (the repo's signature marker).
+#let renumber(src) = {
+  let n = 0
+  let fence = false
+  let lettered = false
+  let shift = 0
+  let prev-blank = true
+  let out = ()
+  for line in src.split("\n") {
+    let t = line.trim(at: start)
+    let blank = t == ""
+    let col0 = not blank and not (line.starts-with(" ") or line.starts-with("\t"))
+    if t.starts-with("```") or t.starts-with("~~~") { fence = not fence }
+    if not fence {
+      let paren = line.match(regex("^\d{1,9}\)[ \t]+"))
+      let dot = line.match(regex("^(\d{1,9})\.([ \t]+)"))
+      if lettered and col0 and prev-blank and paren == none {
+        out.push("</lettered>")
+        out.push("")
+        lettered = false
+      }
+      if paren != none and not lettered {
+        out.push("")
+        out.push("<lettered>")
+        out.push("")
+        lettered = true
+        shift = 0
+      }
+      if t.trim() == "[signature]" {
+        line = "<signature>"
+      } else if dot != none and not lettered {
+        n += 1
+        shift = calc.max(0, str(n).len() - dot.captures.at(0).len())
+        line = str(n) + "." + dot.captures.at(1) + line.slice(dot.end)
+      } else if not blank and not col0 {
+        line = " " * shift + line
+      } else if col0 and prev-blank {
+        // text at column 0 after a blank line ends the list item; without one it is a lazy continuation
+        shift = 0
+      }
+    }
+    prev-blank = blank
+    out.push(line)
+  }
+  if lettered { out.push(""); out.push("</lettered>") }
+  out.join("\n")
+}
+
+/// (head, tail): the markdown before and from the last top-level numbered paragraph (an affidavit's last
+/// paragraph is kept on the page of its jurat). tail is none when there is no numbered paragraph.
+#let split-last-item(src) = {
+  let lines = src.split("\n")
+  let at = none
+  let fence = false
+  let lettered = false
+  for (i, line) in lines.enumerate() {
+    let t = line.trim(at: start)
+    if t.starts-with("<lettered") { lettered = true }
+    if t.starts-with("</lettered") { lettered = false }
+    if t.starts-with("```") or t.starts-with("~~~") { fence = not fence }
+    if not fence and not lettered and line.match(regex("^\d{1,9}[.)][ \t]+")) != none { at = i }
+  }
+  if at == none { (src, none) } else { (lines.slice(0, at).join("\n"), lines.slice(at).join("\n")) }
+}
+
+/// `<lettered>` ... `</lettered>` in the markdown: a list lettered (a), (b) whose items are not
+/// numbered paragraphs (the relief claimed, the orders sought).
+#let lettered-block(p) = (attrs, body) => {
+  set enum(full: true, numbering: (..ns) => {
+    let n = ns.pos()
+    let lab = if n.len() == 1 { "(" + numbering("a", n.last()) + ")" } else { "(" + numbering("i", n.last()) + ")" }
+    box(width: p.sub-num-width, lab)
+  })
+  pad(left: p.num-width, body)
+}
+
+/// A single-spaced block (front sheet, closing blocks, quotations).
+#let single(p, body) = {
+  set par(leading: p.single-pitch - p.size, spacing: p.single-pitch - p.size + 4pt, justify: false, first-line-indent: 0pt)
+  body
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Front sheet (first page)
+// ---------------------------------------------------------------------------------------------------------
+
+#let heading-block(court, meta) = {
+  let h = court-heading(court, meta)
+  let lines = h.english
+  if meta.at("te_reo", default: true) { lines += h.maori }
+  text(weight: "bold", lines.map(l => [#l]).join(linebreak()))
+}
+
+/// UNDER / IN THE MATTER OF / BETWEEN / AND, label column and name column; each party's description
+/// (Plaintiff, First Defendant, Appellant) on the line under its name.
+#let title-of-proceeding(meta, p) = {
+  let rows = ()
+  for m in meta.at("matters", default: ()) {
+    rows.push((text(weight: "bold", upper(need(m, "label"))), inl(need(m, "text"))))
+    rows.push(([], v(2pt)))
+  }
+  let parties = need(meta, "parties")
+  if type(parties) != array or parties.len() < 1 { panic("nz-document: `parties` must be a non-empty list") }
+  for (i, party) in parties.enumerate() {
+    let label = party.at("label", default: if i == 0 { "BETWEEN" } else { "AND" })
+    let names = need(party, "names")
+    if type(names) == str { names = (names,) }
+    let cell = {
+      text(weight: "bold", names.map(n => upper(n)).join(linebreak()))
+      if "role" in party { linebreak(); inl(party.role) }
+    }
+    rows.push((text(weight: "bold", upper(label)), cell))
+    if i < parties.len() - 1 { rows.push(([], v(4pt))) }
+  }
+  grid(columns: (p.label-width, 1fr), row-gutter: p.single-pitch - p.size, ..rows.flatten())
+}
+
+#let title-block(meta, p) = {
+  let date-label = meta.at("date_label", default: "Dated")
+  line(length: 100%, stroke: 0.6pt)
+  v(6pt)
+  align(center, {
+    text(size: p.title-size, weight: "bold", upper(inl(need(meta, "title"))))
+    if "subtitle" in meta {
+      linebreak()
+      text(weight: "bold", inl(meta.subtitle))
+    }
+    v(8pt)
+    if "date" in meta { [#date-label #meta.date] } else { [#date-label #box(width: 40mm, repeat[\_])] }
+    for l in meta.at("cover_lines", default: ()) { linebreak(); inl(l) }
+  })
+  v(6pt)
+  line(length: 100%, stroke: 0.6pt)
+}
+
+/// Solicitor's and counsel's details at the foot of the first page: one column per entry of `foot:`.
+#let foot-block(meta, p) = {
+  let foot = meta.at("foot", default: ())
+  if foot.len() == 0 { return }
+  set text(size: p.foot-size)
+  set par(leading: p.foot-size * 0.25, spacing: p.foot-size * 0.25, justify: false, first-line-indent: 0pt)
+  line(length: 100%, stroke: 0.6pt)
+  v(4pt)
+  grid(
+    columns: foot.map(_ => 1fr),
+    column-gutter: 8mm,
+    ..foot.map(f => {
+      if "label" in f { text(weight: "bold", inl(f.label)); linebreak() }
+      need(f, "lines").map(inl).join(linebreak())
+    }),
+  )
+}
+
+#let front-sheet(court, meta, p) = {
+  single(p, {
+    grid(
+      columns: (1fr, auto),
+      column-gutter: 8mm,
+      heading-block(court, meta),
+      align(right, text(weight: "bold", need(meta, "file_number"))),
+    )
+    v(16pt)
+    title-of-proceeding(meta, p)
+    v(16pt)
+    title-block(meta, p)
+    if "certificate" in meta {
+      v(12pt)
+      block(width: 100%, stroke: 0.6pt, inset: 6pt, inl(meta.certificate))
+    }
+    v(1fr)
+    foot-block(meta, p)
+  })
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Closing blocks
+// ---------------------------------------------------------------------------------------------------------
+
+/// `signature:` a map (or a list of maps, side by side): name, role, optional date and lines.
+#let signature-block(meta, p) = {
+  if "signature" not in meta { return }
+  let sigs = meta.signature
+  if type(sigs) == dictionary { sigs = (sigs,) }
+  let date = meta.at("signature_date", default: meta.at("date", default: none))
+  block(breakable: false, width: 100%, above: p.pitch + p.para-gap, single(p, {
+    if date != none and meta.at("signature_dated", default: true) [Dated #date]
+    v(2.2 * p.single-pitch)
+    grid(
+      columns: if sigs.len() == 1 { (1fr, 75mm) } else { sigs.map(_ => 1fr) },
+      column-gutter: 10mm,
+      ..(if sigs.len() == 1 { ([],) } else { () }),
+      ..sigs.map(s => {
+        line(length: 100%, stroke: 0.6pt)
+        v(2pt)
+        inl(need(s, "name"))
+        if "role" in s { linebreak(); inl(s.role) }
+        for l in s.at("lines", default: ()) { linebreak(); inl(l) }
+      }),
+    )
+  }))
+}
+
+/// `address_for_service:` filed_by, party, address, alternatives (list).
+#let service-block(meta, p) = {
+  if "address_for_service" not in meta { return }
+  let a = meta.address_for_service
+  let party = need(a, "party")
+  block(breakable: false, width: 100%, above: 2 * p.pitch, single(p, {
+    line(length: 100%, stroke: 0.6pt)
+    v(4pt)
+    [This document is filed by #inl(need(a, "filed_by")). ]
+    [The address for service of #party is #inl(need(a, "address")).]
+    let alts = a.at("alternatives", default: ())
+    if alts.len() > 0 {
+      parbreak()
+      [Documents for service on #party may be left at that address for service or may be—]
+      let items = alts.enumerate().map(((i, x)) => {
+        let tail = if i < alts.len() - 2 { ";" } else if i == alts.len() - 2 { "; or" } else { "." }
+        [#inl(x)#tail]
+      })
+      enum(numbering: "(a)", indent: 6mm, body-indent: 4mm, spacing: 4pt, ..items)
+    }
+  }))
+}
+
+/// Affidavit opening: "I, <name>, of <place>, <occupation>, swear:".
+#let deponent-line(meta, p) = {
+  let d = need(meta, "deponent", who: "nz affidavit")
+  let oath = meta.at("oath", default: "swear")
+  par(first-line-indent: 0pt, [I, #text(weight: "bold", inl(need(d, "name"))), of #inl(need(d, "of")), #inl(need(d, "occupation")), #oath:])
+}
+
+#let jurat-word(meta) = {
+  let j = meta.at("jurat", default: (:))
+  if "word" in j { return j.word }
+  if meta.at("oath", default: "swear").starts-with("swear") { "SWORN" } else { "AFFIRMED" }
+}
+
+/// Jurat: where and when sworn or affirmed, before whom; the deponent signs on the right.
+#let jurat-block(meta, p) = {
+  let j = need(meta, "jurat", who: "nz affidavit")
+  let d = need(meta, "deponent", who: "nz affidavit")
+  block(breakable: false, width: 100%, above: p.pitch, single(p, grid(
+    columns: (1fr, 1fr),
+    column-gutter: 12mm,
+    {
+      [#text(weight: "bold", jurat-word(meta)) at #inl(need(j, "place")) #inl(need(j, "when")) before me:]
+      v(2.5 * p.single-pitch)
+      line(length: 90%, stroke: 0.6pt)
+      v(2pt)
+      inl(j.at("before", default: "A Solicitor of the High Court of New Zealand"))
+    },
+    {
+      v(2 * p.single-pitch)
+      line(length: 100%, stroke: 0.6pt)
+      v(2pt)
+      inl(need(d, "name"))
+    },
+  )))
+}
+
+/// One page per exhibit: the note the person before whom the affidavit is sworn signs.
+#let exhibit-sheets(meta, p) = {
+  let exhibits = meta.at("exhibits", default: ())
+  if exhibits.len() == 0 { return }
+  let j = need(meta, "jurat", who: "nz affidavit")
+  let d = need(meta, "deponent", who: "nz affidavit")
+  for x in exhibits {
+    pagebreak()
+    v(1fr)
+    single(p, align(center, block(width: 80%, {
+      set align(left)
+      [This is the exhibit marked "#need(x, "mark")" referred to in the affidavit of #inl(need(d, "name")) #lower(jurat-word(meta)) at #inl(need(j, "place")) #inl(need(j, "when")) before me:]
+      v(3 * p.single-pitch)
+      line(length: 70%, stroke: 0.6pt)
+      v(2pt)
+      inl(j.at("before", default: "A Solicitor of the High Court of New Zealand"))
+      if "description" in x {
+        v(2 * p.single-pitch)
+        align(center, text(weight: "bold", inl(x.description)))
+      }
+    })))
+    v(1fr)
+  }
+}
+
+/// "To: ... / And to: ..." lines of an application or notice.
+#let addressees-block(meta, p) = {
+  let to = meta.at("to", default: ())
+  if to.len() == 0 { return }
+  single(p, grid(
+    columns: (22mm, 1fr),
+    row-gutter: p.single-pitch - p.size + 4pt,
+    ..to.enumerate().map(((i, t)) => (text(weight: "bold", if i == 0 [To:] else [And to:]), inl(t))).flatten(),
+  ))
+  v(p.pitch)
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// The document
+// ---------------------------------------------------------------------------------------------------------
+
+/// `court`: supreme-court | court-of-appeal | high-court | district-court.
+/// `kind`: affidavit | application | pleading | memorandum | submissions (selects the closing blocks).
+/// `font`: the family the doc folder declares (`#let font-family` in its main.typ, checked by Gate 1).
+#let nz-document(meta, body, court: none, kind: none, font: none, params: (:)) = {
+  if court == none or kind == none or font == none { panic("nz-document: court, kind and font are required") }
+  let p = default-params
+  for (k, v) in params { p.insert(k, v) }
+  let gap = p.pitch - p.size
+
+  set document(title: str(need(meta, "title")), author: ())
+  set page(
+    paper: p.paper,
+    margin: (left: p.margin-left, right: p.margin-right, top: p.margin-top, bottom: p.margin-bottom),
+    // page numbers from page 2: the front sheet is page 1 and is not numbered
+    footer: context if here().page() > 1 { align(center, text(size: p.size, counter(page).display())) },
+    footer-descent: 40%,
+  )
+  // A fixed 1 em line box (0.8 above the baseline, 0.2 below), so `pitch - size` is exactly the leading.
+  set text(font: font, size: p.size, lang: "en", region: "NZ", hyphenate: false, top-edge: 0.8em, bottom-edge: -0.2em)
+  set par(justify: p.justify, leading: gap, spacing: gap + p.para-gap, first-line-indent: 0pt)
+
+  // Numbered paragraphs 1., sub-paragraphs (a), (i), (A): hanging, each number in a fixed column.
+  set enum(full: true, indent: 0pt, body-indent: 0pt, number-align: start + top, spacing: gap + p.para-gap, numbering: (..ns) => {
+    let n = ns.pos()
+    let k = n.last()
+    let (lab, w) = if n.len() == 1 { (str(k) + ".", p.num-width) }
+      else if n.len() == 2 { ("(" + numbering("a", k) + ")", p.sub-num-width) }
+      else if n.len() == 3 { ("(" + numbering("i", k) + ")", p.sub-num-width) }
+      else { ("(" + numbering("A", k) + ")", p.sub-num-width) }
+    box(width: w, lab)
+  })
+  set list(indent: 0pt, body-indent: 5mm, spacing: gap + p.para-gap)
+
+  show heading: it => block(width: 100%, above: p.pitch + p.para-gap, below: gap + p.para-gap, sticky: true, {
+    set par(leading: p.single-pitch - p.size, justify: false)
+    set text(size: p.size)
+    if it.level == 1 { text(weight: "bold", it.body) }
+    else if it.level == 2 { text(weight: "bold", style: "italic", it.body) }
+    else { text(style: "italic", it.body) }
+  })
+
+  // A quotation inside a numbered paragraph is indented from the paragraph's text; one at the margin
+  // is indented from where a numbered paragraph's text starts.
+  show quote.where(block: true): it => context {
+    let at-margin = here().position().x < p.margin-left + 1mm
+    block(above: gap + p.para-gap, below: gap + p.para-gap, pad(
+      left: p.quote-indent + if at-margin { p.num-width } else { 0pt }, right: p.quote-indent,
+      single(p, { set par(justify: p.justify); it.body }),
+    ))
+  }
+
+  set footnote.entry(separator: line(length: 30%, stroke: 0.5pt), gap: 4pt, clearance: 10pt, indent: 0pt)
+  show footnote.entry: it => {
+    // the number in a hanging column, the note's lines aligned after it
+    let num = numbering(it.note.numbering, ..counter(footnote).at(it.note.location()))
+    set text(size: p.footnote-size)
+    set par(leading: p.footnote-pitch - p.footnote-size, spacing: p.footnote-pitch - p.footnote-size, justify: false, first-line-indent: 0pt)
+    grid(columns: (6mm, 1fr), super(num), it.note.body)
+  }
+
+  set table(stroke: 0.5pt, inset: 5pt)
+  show table: set par(justify: false, leading: p.single-pitch - p.size)
+
+  // ---- page 1
+  front-sheet(court, meta, p)
+  pagebreak()
+
+  // ---- body
+  if kind == "affidavit" { deponent-line(meta, p) }
+  if kind == "application" { addressees-block(meta, p) }
+  // `<signature>` on a line of its own places the signature block there (before a schedule, say);
+  // without it the signature closes the document.
+  let sig-placed = body.match(regex("(?m)^[ \t]*\\[signature\\][ \t]*$")) != none
+  let md(s) = cmarker.render(
+    s,
+    smart-punctuation: true, raw-typst: false, set-document-title: false, h1-level: 1,
+    html: (
+      lettered: ("normal", lettered-block(p)),
+      signature: ("void", attrs => signature-block(meta, p)),
+    ),
+  )
+  if kind == "affidavit" {
+    // the last numbered paragraph sticks to the jurat, so the jurat never stands on a page alone
+    let (head, tail) = split-last-item(renumber(body))
+    md(head)
+    if tail != none { block(sticky: true, above: gap + p.para-gap, below: 0pt, md(tail)) }
+  } else {
+    md(renumber(body))
+  }
+
+  // ---- closing
+  if kind == "affidavit" {
+    jurat-block(meta, p)
+    exhibit-sheets(meta, p)
+  } else {
+    if not sig-placed { signature-block(meta, p) }
+    service-block(meta, p)
+  }
+}

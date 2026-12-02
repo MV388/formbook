@@ -76,14 +76,19 @@ fn write(path: &str, s: &str) -> Res<()> {
     std::fs::write(path, s).map_err(|e| io_fail(path, e))
 }
 
-/// `$(( a - b ))` on two cfg values.
+/// `$(( a - b ))` on two cfg values. A fractional value (A4 is 841.89 pt tall) is rounded to the nearest
+/// point: the shell arithmetic downstream takes integers, and the page-size check compares the exact value.
 fn int(s: &str) -> Res<i64> {
-    s.trim().parse().map_err(|_| {
-        fail(
-            2,
-            format!("tools/check.sh: arithmetic expression: expecting EOF: \"{s}\""),
-        )
-    })
+    let t = s.trim();
+    t.parse::<i64>()
+        .ok()
+        .or_else(|| t.parse::<f64>().ok().filter(|f| f.is_finite()).map(|f| f.round() as i64))
+        .ok_or_else(|| {
+            fail(
+                2,
+                format!("tools/check.sh: arithmetic expression: expecting EOF: \"{s}\""),
+            )
+        })
 }
 
 /// `jq -r KEY court.json`: strings raw, missing as null.
@@ -501,5 +506,19 @@ mod tests {
         assert_eq!(r("latex"), "usage/OUTPUT-opening-brief-2.latex.pdf");
         assert_eq!(r("docx"), "usage/OUTPUT-opening-brief-2.docx.pdf");
         assert!(render_rel("samples/INPUT-opening-brief.md", "typst").is_err());
+    }
+}
+
+#[cfg(test)]
+mod int_tests {
+    use super::int;
+
+    #[test]
+    fn whole_and_fractional_points() {
+        assert_eq!(int(" 792 ").unwrap(), 792);
+        assert_eq!(int("841.89").unwrap(), 842); // A4 height
+        assert_eq!(int("70.87").unwrap(), 71);
+        assert!(int("").is_err());
+        assert!(int("null").is_err());
     }
 }

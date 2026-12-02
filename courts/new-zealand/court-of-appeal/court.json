@@ -1,0 +1,14 @@
+{
+  "alias": "nzca",
+  "courtlistener_id": null,
+  "name": "Court of Appeal of New Zealand",
+  "level": "appellate",
+  "circuit": null,
+  "state": null,
+  "path": "courts/new-zealand/court-of-appeal",
+  "status": "todo",
+  "reviewed_by": null,
+  "notes": "New Zealand. Alias is the court's medium-neutral citation abbreviation ([2026] NZCA n). Rules not yet verified against primary sources: see rules.md.",
+  "parent_alias": null,
+  "legacy_aliases": []
+}

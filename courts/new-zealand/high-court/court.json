@@ -1,0 +1,14 @@
+{
+  "alias": "nzhc",
+  "courtlistener_id": null,
+  "name": "High Court of New Zealand",
+  "level": "trial",
+  "circuit": null,
+  "state": null,
+  "path": "courts/new-zealand/high-court",
+  "status": "todo",
+  "reviewed_by": null,
+  "notes": "New Zealand. Alias is the court's medium-neutral citation abbreviation ([2026] NZHC n). Rules not yet verified against primary sources: see rules.md.",
+  "parent_alias": null,
+  "legacy_aliases": []
+}
