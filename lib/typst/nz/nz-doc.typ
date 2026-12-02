@@ -101,6 +101,8 @@
   footnote-size: 10pt,
   footnote-pitch: 11.5pt,
   foot-size: 10pt,            // solicitor/counsel details at the foot of the first page
+  foot-pitch: 12.5pt,         // their baseline-to-baseline distance
+  toc: false,                 // a table of contents after the cover sheet (Supreme Court Rules 2004 r 36(1))
   title-size: 14pt,
   label-width: 38mm,          // UNDER / BETWEEN / AND column of the title of proceeding
   num-width: 12.5mm,          // hanging number column of a numbered paragraph
@@ -290,7 +292,7 @@
   let foot = meta.at("foot", default: ())
   if foot.len() == 0 { return }
   set text(size: p.foot-size)
-  set par(leading: p.foot-size * 0.25, spacing: p.foot-size * 0.25, justify: false, first-line-indent: 0pt)
+  set par(leading: p.foot-pitch - p.foot-size, spacing: p.foot-pitch - p.foot-size, justify: false, first-line-indent: 0pt)
   line(length: 100%, stroke: 0.6pt)
   v(4pt)
   grid(
@@ -306,7 +308,7 @@
 #let front-sheet(court, meta, p) = {
   if p.cover-only {
     for k in ("cover_lines", "certificate") {
-      if k in meta { panic("nz-document: `" + k + "` is not allowed on this cover sheet (HCR r 5.10(1)(a): heading, description, next event date, Judge and r 5.16 details only); use `next_event:` and `judge:`") }
+      if k in meta { panic("nz-document: `" + k + "` is not allowed on this cover sheet (High Court Rules r 5.10(1)(a), District Court Rules r 5.13(1)(a): heading, description, next event date, Judge and foot details only); use `next_event:` and `judge:`") }
     }
   }
   single(p, {
@@ -531,7 +533,8 @@
     ))
   }
 
-  set footnote.entry(separator: line(length: 30%, stroke: 0.5pt), gap: 4pt, clearance: 10pt, indent: 0pt)
+  // gap between notes: at least the line spacing of a note (Supreme Court Rules r 8(2), 1.5 lines, where set)
+  set footnote.entry(separator: line(length: 30%, stroke: 0.5pt), gap: calc.max(4pt, p.footnote-pitch - p.footnote-size), clearance: 10pt, indent: 0pt)
   show footnote.entry: it => {
     // the number in a hanging column, the note's lines aligned after it
     let num = numbering(it.note.numbering, ..counter(footnote).at(it.note.location()))
@@ -547,6 +550,22 @@
   front-sheet(court, meta, p)
   pagebreak()
   counter(page).update(p.first-page-number)
+
+  // ---- table of contents: the document's headings (levels 1 and 2), dot leaders, page numbers
+  if p.toc or meta.at("toc", default: false) {
+    single(p, {
+      align(center, text(weight: "bold", [TABLE OF CONTENTS]))
+      v(p.pitch)
+      show outline.entry: it => link(it.element.location(), it.indented(none, {
+        it.body()
+        box(width: 1fr, inset: (x: 3pt), repeat(gap: 2pt)[.])
+        it.page()
+      }))
+      set outline(indent: p.num-width)
+      outline(title: none, depth: 2)
+    })
+    pagebreak()
+  }
 
   // ---- body
   if kind == "affidavit" { deponent-line(meta, p) }

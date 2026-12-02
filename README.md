@@ -888,7 +888,7 @@ Typst per doc type (a doc type is complete with template, sample, render and exe
 
 | Group | Doc types | Template | Sample | Render | Exemplar | Typst complete | % complete | Up for review |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-|  | 28 | 28 | 28 | 28 | 17 | 17 | 60.7% | 28 |
+|  | 30 | 30 | 30 | 30 | 17 | 17 | 56.6% | 30 |
 | Supreme Court of the United States | 3 | 3 | 3 | 3 | 3 | 3 | 100.0% | 3 |
 |  | 7 | 7 | 7 | 7 | 7 | 7 | 100.0% | 7 |
 | Federal Circuit and feeder courts | 15 | 15 | 15 | 15 | 15 | 15 | 100.0% | 15 |
@@ -907,5 +907,5 @@ Typst per doc type (a doc type is complete with template, sample, render and exe
 | Eleventh Circuit | 130 | 130 | 130 | 130 | 129 | 129 | 99.2% | 130 |
 | D.C. Circuit | 14 | 14 | 14 | 14 | 14 | 14 | 100.0% | 14 |
 | Fifth Circuit | 6 | 6 | 6 | 6 | 6 | 6 | 100.0% | 6 |
-| **Total** | 1213 | 1213 | 1212 | 1212 | 1185 | 1185 | 97.6% | 1211 |
+| **Total** | 1215 | 1215 | 1214 | 1214 | 1185 | 1185 | 97.5% | 1213 |
 <!-- tracker:end -->

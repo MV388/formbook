@@ -1,8 +1,8 @@
 # District Court: statement of claim
 
-A District Court civil claim, headed "IN THE DISTRICT COURT AT <PLACE>" and "I TE KŌTI-Ā-ROHE KI <NAME>": parties, facts, a table of invoices, the cause of action, relief as a lettered `1)` list, signature and the address-for-service memorandum.
+The document that starts a civil proceeding: each party's place of residence and occupation in the heading (r 5.14, form 2), a cover sheet carrying only what r 5.13 allows, numbered paragraphs, the relief as a lettered `1)` list (r 5.30), interest with its basis and rate (r 5.29), signature, and the form 12 memorandum (r 5.47).
 
-> **Not verified.** This court's own rules have not been read; it uses the High Court's margin and page numbering as a stand-in. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Checked against the District Courts Rules 2014, reprint as at 4 January 2017: an old version.** Re-check against the current District Court Rules 2014, above all the heading; see [../rules.md](../rules.md).
 
 | Path | What |
 |---|---|

@@ -1,32 +1,22 @@
 # Supreme Court of New Zealand: rules
 
-Alias `nzsc`. Scope: documents filed by counsel or a solicitor in civil proceedings, set by the templates in this folder.
+Alias `nzsc`. Scope: documents filed in civil appeals and leave applications, set by the templates in this folder.
 
-## Status: NOT VERIFIED
+Verified against the Supreme Court Rules 2004 (SR 2004/199), version as at 14 September 2026, on 2026-12-02.
+Re-check cadence: when the Rules Committee amends the Supreme Court Rules, and at least annually (next routine review by 2027-12-02).
 
-**No requirement below has been checked against the rule text yet.** The session that wrote these templates
-could not open legislation.govt.nz or courtsofnz.govt.nz (its network policy blocked them), so every row
-records what the template does and where the rule is expected to be, not what the rule says. Rule numbers
-marked "(confirm)" are expected locations, not citations. Before anyone files with these templates:
-
-1. open each source below and confirm or correct each row (rule number, wording, number);
-2. change the numbers in `typst/params.typ` and `eval.yaml` to match, re-render and re-run `fb check`;
-3. add the line `Verified against <sources> on YYYY-MM-DD` (docs/RULES-RESEARCH.md). Until it is there,
-   `fb lint rules` reports this file as undated, which is correct.
-
-Re-check cadence: when the Rules Committee publishes an amendment, and at least annually.
+Checked against the rule text: every row citing **SCR** below. Not yet read: the practice note about electronic
+format (r 10A) and the Supreme Court's other practice notes; rows that depend on them say so.
 
 ## Sources
 
-Where the requirements are expected to be found. Not yet opened from this environment.
-
 | Tag | Source | URL |
 |---|---|---|
-| SCR | Supreme Court Rules 2004 (format of documents, application for leave to appeal, submissions) | https://www.legislation.govt.nz/regulation/public/2004/0427/latest/whole.html |
-| SCA | Senior Courts Act 2016, ss 68 to 75 (appeals to the Supreme Court; leave criteria in s 74) | https://www.legislation.govt.nz/act/public/2016/0048/latest/whole.html |
-| PN | Supreme Court practice notes and guidelines (Courts of New Zealand) | https://www.courtsofnz.govt.nz/going-to-court/practice-directions/ |
+| SCR | Supreme Court Rules 2004 (SR 2004/199), version as at 14 September 2026 (Parliamentary Counsel Office PDF): r 8 (heading, point size, margin), r 10A (electronic format), rr 12, 15 and Schedule 1 form 1 (application for leave, civil), r 20 (written submissions on leave application), r 36 (written submissions on appeals), r 36A (outline of oral argument) | https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2004/199/en/2026-09-14.pdf |
+| SCA | Senior Courts Act 2016, s 74 (criteria for leave), as set out in the note to SCR form 1 | https://www.legislation.govt.nz/ |
+| PN | Supreme Court practice notes, including the electronic format practice note under r 10A. Not yet read. | https://www.courtsofnz.govt.nz/going-to-court/practice-directions/ |
 
-Kinds: **M** = expected to be mandated by a rule (to confirm). **C** = convention of New Zealand practice (the template's choice where the rules leave it open). **T** = project rule of this repo. **A** = author responsibility.
+Kinds: **M** = mandated by a rule. **C** = convention (the template's choice where the rules leave it open). **T** = project rule of this repo. **A** = author responsibility (content the filer supplies).
 
 ## Requirements
 
@@ -36,26 +26,31 @@ IDs are stable. Never renumber; retire an ID by marking it `(withdrawn)`.
 
 | ID | Requirement | Source | Kind |
 |---|---|---|---|
-| NZSC-FORM-001 | A4 paper (210 x 297 mm; pdfinfo 595.276 x 841.89 pt). Template: `paper: "a4"`. | Rules on the form of documents (confirm) | M |
-| NZSC-FORM-002 | Margins. Template: left 52.5 mm, one-quarter of the page width, which the High Court Rules 2016 r 5.5 require in the High Court; right, top and bottom 25 mm. Confirm this court's rule. | Rules on the form of documents (confirm) | M |
-| NZSC-FORM-003 | Type: body 12 pt, footnotes 10 pt, Liberation Serif (Times New Roman metrics). Confirm the minimum size and whether a face is named. | Rules or practice note (confirm) | M |
-| NZSC-FORM-004 | Line spacing: 1.5 lines in the body (20.7 pt at 12 pt); quotations, headings, the first page and closing blocks single-spaced. Confirm. | Rules or practice note (confirm) | M |
-| NZSC-FORM-005 | Paragraphs numbered consecutively through the document (1., 2., 3.; sub-paragraphs (a), (i), (A)), so each can be cited as [n]. | Rules for pleadings and affidavits (confirm); convention for submissions | M |
-| NZSC-FORM-006 | Every font embedded; every embedded font the declared family. | project (DEF-FONT-001, DEF-FONT-002) | T |
-| NZSC-FORM-007 | The first page (cover sheet) is not numbered and the next page is numbered 1, as the High Court Rules 2016 r 5.7 require in the High Court; numbers centred at the foot. Confirm this court's rule. | Rules on the form of documents (confirm) | M |
-| NZSC-FORM-008 | First page: the court's name (English, then te reo Māori), the file number at the top right, the title of the proceeding (UNDER / IN THE MATTER OF lines, then BETWEEN and AND, each party's name in capitals with its description beneath), the description of the document and its date between rules, and at the foot the solicitor's and counsel's names and contact details. | Rules on the first page of documents (confirm); te reo Māori names: the court's own judgment headings | M |
-| NZSC-FORM-009 | Te reo Māori court name under the English one (lib/typst/nz/nz-doc.typ, `court-heading`). `te_reo: false` in the frontmatter omits it. Confirm whether a rule or practice note requires it. | the court's judgment headings (convention, confirm) | C |
+| NZSC-FORM-001 | Paper size: the rules require A4 only for the case on appeal; the template uses A4 for every document. | SCR r 35(2) (case on appeal) | C |
+| NZSC-FORM-002 | Every page has a margin of at least one quarter of the width of the paper, on the left (on the right of a reverse-side page). Template: 52.5 mm left, one side only; right, top and bottom 25 mm (no rule). | SCR r 8(3) | M (left); C (others) |
+| NZSC-FORM-003 | Every document in legible type of not less than 12 point with not less than 1.5 line spacing. The template reads this as every line: body, footnotes (and the space between them), quotations, headings, tables, the cover sheet and closing blocks are all 12 pt at 1.5 lines (`typst/params.typ`). No typeface is named; Liberation Serif. | SCR r 8(2) | M |
+| NZSC-FORM-004 | Paragraphs numbered consecutively; pages numbered from 1 after an unnumbered first page. No rule; the template does both. | none | C |
+| NZSC-FORM-005 | Every font embedded; every embedded font the declared family. | project (DEF-FONT-001, DEF-FONT-002) | T |
+| NZSC-FORM-006 | Electronic filing follows the practice note about electronic format. Not yet read. | SCR r 10A; PN | M (unverified) |
 
-### Contents
+### Heading
 
 | ID | Requirement | Source | Kind |
 |---|---|---|---|
-| NZSC-CONT-001 | Application for leave to appeal: addressed to the Registrar and the respondent (`to:`); the decision appealed against; the proposed grounds; why the s 74 criteria are met; signed. Confirm the prescribed form and any length limit. | SCR and SCA s 74 (confirm) | M |
-| NZSC-CONT-002 | Submissions on the appeal: front sheet as FORM-008; "May it please the Court"; footnoted citations; counsel's signature; publication certificate (`certificate:`) if required. | SCR and PN (confirm) | M |
-| NZSC-CONT-003 | Page or word limits for leave applications and submissions: to confirm, then set `params.page_limit`. | SCR and PN (confirm) | M |
+| NZSC-HEAD-001 | The first page of each document has a heading comprising "In the Supreme Court of New Zealand" and, in te reo Māori, "I Te Kōti Mana Nui o Aotearoa" (as in form 1); the name of each applicant or appellant followed by "Applicant" or "Appellant"; the name of each respondent followed by "Respondent". Template: the court name in capitals, the file number at the top right, BETWEEN / AND with the description under each name. | SCR r 8(1), form 1 | M |
+
+### Contents by document type
+
+| ID | Requirement | Source | Kind |
+|---|---|---|---|
+| NZSC-CONT-001 | Application for leave to bring a civil appeal: in form 1 (or form 2 or 3A as applicable) or a form to the same effect, addressed to the Registrar; identifying the decision (case name, court, number, date) and any part appealed against; stating the specific grounds, why leave should be given by reference to s 74 of the Senior Courts Act 2016, and the judgment sought; dated and signed; with an address for service. Folder `application-for-leave`; the sample follows form 1 in the third person. | SCR rr 12, 15, form 1 | M |
+| NZSC-CONT-002 | Written submissions on a leave application: not more than 10 pages, setting out a narrative of the relevant facts, the points of law, the decision appealed against and why leave should be given under s 74; with counsel's preferred hearing dates if leave is given. Folder `submissions-on-leave`; `eval.yaml` sets `page_limit: 10`, the cover sheet counted. | SCR r 20 | M |
+| NZSC-CONT-003 | Written submissions on an appeal: a document with a table of contents setting out a summary of the argument, a narrative of facts, the submissions and the relief sought (and any costs order); not more than 30 pages excluding the table of contents; accompanied by a list of authorities and a chronology. Folder `submissions`: `toc: true` generates the table of contents; `eval.yaml` sets `page_limit: 31` (30 plus a 1-page table). | SCR r 36 | M |
+| NZSC-CONT-004 | Outline of oral argument: not more than 3 pages, complying with r 8(2) and (3). No template. | SCR r 36A | A |
+| NZSC-CONT-005 | A certificate that submissions are suitable for publication: not in the rules. The template prints one only if `certificate:` is given; whether a practice note asks for one is not yet checked. | PN (not read) | C |
 
 ## Not implemented
 
-- Page or word limits: none set (`DEF-LEN-001` skips) until the rule is confirmed; then set `params.page_limit` in `eval.yaml`.
-- No real filed example is in `usage/` yet (none could be fetched), so `DEF-COVER-002` compares nothing. Every `INPUT-*-2.md` is fictional.
-- LaTeX and DOCX engines: not built for New Zealand.
+- No real filed example is in any `usage/` folder yet, so `DEF-COVER-002` compares nothing. Every `INPUT-*-2.md` is fictional.
+- Forms 2 and 3A (criminal and other leave applications) have no sample.
+- LaTeX and DOCX engines: not built.

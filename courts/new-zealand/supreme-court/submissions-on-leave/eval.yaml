@@ -1,0 +1,4 @@
+# SCR r 20(1), (3): written submissions on a leave application may not exceed 10 pages (NZSC-CONT-002). The cover
+# sheet is counted: the rule excludes nothing.
+params:
+  page_limit: 10

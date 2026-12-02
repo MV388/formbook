@@ -1,14 +1,14 @@
-# Supreme Court: submissions
+# Supreme Court: submissions on appeal
 
-Submissions on an appeal for which leave has been granted: cover sheet with an optional publication certificate, the approved question, argument, relief, footnoted citations, counsel's signature.
+Written submissions on an appeal (r 36): a generated table of contents, then a summary of argument, a narrative of facts, the submissions and the relief sought with costs; not more than 30 pages excluding the table of contents (`eval.yaml`: `page_limit: 31`); with a list of authorities and a chronology alongside.
 
-> **Not verified.** This court's own rules have not been read; it uses the High Court's margin and page numbering as a stand-in. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Checked against the Supreme Court Rules 2004** (version as at 14 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The Court's practice notes are not yet read.
 
 | Path | What |
 |---|---|
 | `typst/main.typ` | Entry point: reads the INPUT, calls `nz-document` from [lib/typst/nz/nz-doc.typ](../../../../lib/typst/nz/nz-doc.typ) with this court's [typst/params.typ](../typst/params.typ). |
 | `usage/INPUT-submissions-2.md` | Fictional sample: every party, fact, person and citation is invented. |
-| `usage/OUTPUT-submissions-2.typst.pdf` | Its render (3 pages, A4). |
+| `usage/OUTPUT-submissions-2.typst.pdf` | Its render (5 pages, A4). |
 
 There is no real filed example here yet (`usage/FILED-EXAMPLE-submissions.pdf` with `usage/SOURCE.md`).
 

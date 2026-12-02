@@ -1,0 +1,4 @@
+# SCR r 36(2): no more than 30 pages, excluding the table of contents. DEF-LEN-001 counts every page, so the limit is
+# 30 plus the 1-page table of contents (NZSC-CONT-003); a longer table of contents needs the count done by hand.
+params:
+  page_limit: 31

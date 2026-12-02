@@ -1,8 +1,8 @@
 # Supreme Court: application for leave to appeal
 
-Addressed to the Registrar and the respondent: the decision appealed against, the proposed grounds, and why it is necessary in the interests of justice for the Court to hear the appeal (Senior Courts Act 2016, s 74), signed.
+Notice of application for leave to bring a civil appeal, in form 1 (rr 12, 15): addressed to the Registrar, identifying the decision, with the specific grounds, why leave should be given under s 74 of the Senior Courts Act 2016, the judgment sought, the date and signature, and the address for service. Every line 12 point at 1.5 spacing (r 8(2)).
 
-> **Not verified.** This court's own rules have not been read; it uses the High Court's margin and page numbering as a stand-in. See [../rules.md](../rules.md) and [the New Zealand README](../../README.md).
+> **Checked against the Supreme Court Rules 2004** (version as at 14 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The Court's practice notes are not yet read.
 
 | Path | What |
 |---|---|

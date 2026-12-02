@@ -1,14 +1,15 @@
 ---
 # Fictional sample: every party, fact, person, case and citation is invented. Replace all of it.
+# Court of Appeal (Civil) Rules 2005 r 40E: a written synopsis of argument, not longer than 25 pages including
+# appendices, in 1.5 line spacing, with a chronology of key dates if appropriate.
 file_number: CA456/2027
 parties:
   - names: [WAITEMATĀ HAPORI TRUST]
     role: Appellant
   - names: [KERERŪ DEVELOPMENTS LIMITED]
     role: Respondent
-title: Submissions for the appellant
+title: Synopsis of argument for the appellant
 date: 15 September 2027
-certificate: "Counsel certify that these submissions contain no information that is suppressed and are suitable for publication."
 foot:
   - label: Counsel for the appellant
     lines:
@@ -22,7 +23,7 @@ foot:
       - Aroha Ngata
       - Harbour Law Limited
       - PO Box 1234, Auckland 1140
-      - "E: aroha.ngata@harbourlaw.example"
+      - "E: aroha@harbourlaw.example"
 signature:
   name: R Tane KC / A Ngata
   role: Counsel for the appellant
@@ -85,3 +86,14 @@ signature:
 [^5]: *Tōtara Estates Ltd v Ponga Holdings Ltd* [2020] NZCA 9999 at [30]–[36] (a fictional citation).
 
 [^6]: At [37]–[39].
+
+[signature]
+
+# Appendix: chronology of key dates
+
+| Date | Event |
+|---|---|
+| 1974 | Subdivision consent granted; Covenant registered against the 4 lots |
+| 2025 | Kererū acquires the 4 lots |
+| 18 August 2027 | High Court judgment declaring that the Covenant does not prevent the development |
+| 9 September 2027 | Notice of appeal filed |

@@ -6,27 +6,26 @@ English and te reo Māori, the file number, the title of the proceeding (BETWEEN
 document and the solicitor's and counsel's details at its foot; consecutively numbered paragraphs; and the
 closing blocks the document needs (signature, address-for-service memorandum, jurat, exhibit notes).
 
-> **Status.**
-> - **High Court: checked against the High Court Rules 2016** (version as at 4 September 2026) on 2026-12-02:
->   A4, the quarter-width left margin, the unnumbered cover sheet with numbering from 1 after it, what the
->   cover sheet carries (rr 5.7 to 5.16, form G 1), the first-document memorandum in the words of form G 10,
->   interlocutory applications (form G 31), the synopsis of argument (r 7.39), affidavits (rr 9.76, 9.77) and
->   the notice of proceeding (forms G 2, G 3). The rules set no typeface, type size or line spacing; those are
->   the template's conventions. Not yet checked: the High Court's practice notes, and the words of oaths and
->   affirmations (Oaths and Declarations Act 1957). See [high-court/rules.md](high-court/rules.md).
-> - **Court of Appeal, Supreme Court and District Court: not verified.** Their own rules have not been read.
->   They use the High Court's margin and page numbering as a conservative stand-in; each `rules.md` marks every
->   row unverified.
-> - There is no real filed example in any `usage/` folder yet; every sample is fictional. The repo's tracker
->   labels these courts "up for review" because its machine checks pass; that means only that the PDFs are A4,
->   within the template's margins, 12 pt, fonts embedded, with no text dropped.
+> **Status: checked against each court's rules on 2026-12-02** (every requirement and its rule are in the court's
+> `rules.md`):
+> - **High Court**: High Court Rules 2016, version as at 4 September 2026.
+> - **Court of Appeal**: Court of Appeal (Civil) Rules 2005, version as at 1 September 2024.
+> - **Supreme Court**: Supreme Court Rules 2004, version as at 14 September 2026.
+> - **District Court**: District Courts Rules 2014, **reprint as at 4 January 2017**: an old version, before the
+>   District Court Act 2016 and later amendments. Re-check it against the current District Court Rules 2014,
+>   above all the heading (the 2017 form has no te reo Māori line).
+>
+> Not yet read: the courts' practice notes (including the electronic format practice notes under Court of Appeal
+> r 10A and Supreme Court r 10A) and the Oaths and Declarations Act 1957 (affidavit wording). Where the rules set
+> nothing (typeface; in the High Court and District Court, type size and line spacing), the template's choice is
+> a convention and says so. There is no real filed example in any `usage/` folder yet; every sample is fictional.
 
 ## Courts and document types
 
 | Court | Alias | Document types |
 |---|---|---|
-| [Supreme Court](supreme-court) (Te Kōti Mana Nui o Aotearoa) | `nzsc` | `application-for-leave`, `submissions` |
-| [Court of Appeal](court-of-appeal) (Te Kōti Pīra o Aotearoa) | `nzca` | `submissions` |
+| [Supreme Court](supreme-court) (Te Kōti Mana Nui o Aotearoa) | `nzsc` | `application-for-leave`, `submissions-on-leave`, `submissions` |
+| [Court of Appeal](court-of-appeal) (Te Kōti Pīra o Aotearoa) | `nzca` | `notice-of-appeal`, `synopsis-of-argument` |
 | [High Court](high-court) (Te Kōti Matua o Aotearoa) | `nzhc` | `statement-of-claim`, `notice-of-proceeding`, `statement-of-defence`, `interlocutory-application`, `affidavit`, `memorandum-of-counsel`, `synopsis-of-argument` |
 | [District Court](district-court) (Te Kōti-ā-Rohe) | `nzdc` | `statement-of-claim` |
 
@@ -66,7 +65,8 @@ The same for every New Zealand document type. A file is a YAML header between `-
 | `date`, `date_label` | all | The date under the title, after `date_label` (default `Dated`; an affidavit uses `Sworn` or `Affirmed`); not printed on a High Court originating document or interlocutory application (HCR r 5.10). Also the date of the signature block unless `signature_date` is set. |
 | `next_event`, `judge` | all | "Next event date: ..." and "Judicial officer: ..." under the title (HCR r 5.10(1)(a)(iii), (iv)). |
 | `cover_lines` | all but High Court originating documents and applications | Further centred lines under the date, e.g. `"Hearing: 8 June 2027"`. |
-| `certificate` | all | Boxed text on the first page, e.g. a certificate that submissions are suitable for publication. |
+| `certificate` | all but High Court and District Court originating documents and applications | Boxed text on the first page, e.g. a certificate that submissions are suitable for publication. No rule read requires one. |
+| `toc` | all | `true` adds a table of contents after the cover sheet (always on in Supreme Court `submissions`, r 36(1)). |
 | `foot` | all | The details at the foot of the first page: a list of `{label: Solicitor acting, lines: [...]}`, one column each. |
 | `signature` | all but affidavits | `{name: R Tane KC, role: Counsel for the plaintiff}`, or a list of them side by side; the name prints under the signature line (HCR r 5.6). Preceded by `Dated <date>` (`signature_date_label: "Date:"` changes the word; `signature_dated: false` drops the line). |
 | `address_for_service` | first document a party files | The memorandum at the end (HCR r 5.44), in the words of form G 10: `{party: the plaintiff, solicitor, firm, address, po_box, dx, fax, email}`. Without `solicitor` it is filed by the party in person (Statement A); with `agent` and `postal_address`, Statement C. |
@@ -90,17 +90,23 @@ The same for every New Zealand document type. A file is a YAML header between `-
 ## What the templates set
 
 All of it is in [lib/typst/nz/nz-doc.typ](../../lib/typst/nz/nz-doc.typ); each court's numbers are in its `typst/params.typ`
-and mirrored in its `eval.yaml` for the checks. Rule numbers are the High Court Rules 2016 (HCR).
+and mirrored in its `eval.yaml` for the checks. HCR = High Court Rules 2016, CAR = Court of Appeal (Civil) Rules
+2005, SCR = Supreme Court Rules 2004, DCR = District Courts Rules 2014.
 
-- A4 (r 5.3). Left margin one-quarter of the page width, 52.5 mm (r 5.5); right, top and bottom 25 mm (no rule).
-- 12 pt Liberation Serif (Times New Roman metrics), footnotes 10 pt, 1.5 line spacing in the body and single in
-  quotations, headings, the cover sheet and closing blocks, justified: none of these is set by a rule.
-- The first page is the cover sheet and is not numbered; the page after it is numbered 1 (r 5.7). The
-  description sits immediately below the heading (r 5.8), with space left before the solicitor's and counsel's
-  details at the foot (rr 5.10, 5.16).
-- Every `1.` paragraph is numbered consecutively from 1 through the document (r 5.14).
-- Affidavits: the last paragraph is kept on the jurat's page; initials boxes on each page before it (r 9.76(4));
-  one exhibit note page per exhibit (r 9.77).
+| | High Court | Court of Appeal | Supreme Court | District Court |
+|---|---|---|---|---|
+| Paper | A4 (HCR r 5.3) | A4 (convention) | A4 (convention) | A4 (DCR r 5.6) |
+| Left margin | 52.5 mm, a quarter of the width (HCR r 5.5) | same (CAR r 9(3)) | same (SCR r 8(3)) | same (DCR r 5.8) |
+| Other margins | 25 mm (convention) | 25 mm | 25 mm | 25 mm |
+| Type | 12 pt, footnotes 10 pt (convention) | 12 pt throughout (CAR r 9(2)) | 12 pt throughout (SCR r 8(2)) | 12 pt, footnotes 10 pt (convention) |
+| Spacing | 1.5 body (convention) | 1.5 throughout in a synopsis (CAR r 40E(3)(b)) | 1.5 throughout (SCR r 8(2)) | 1.5 body (convention) |
+| Page numbers | cover unnumbered, then 1 (HCR r 5.7) | same (convention) | same (convention) | same (DCR r 5.10) |
+| Cover sheet | restricted for originating documents and applications (HCR r 5.10) | | | restricted (DCR r 5.13) |
+| Length limits | synopsis of argument 10 pages (HCR r 7.39) | synopsis 25 pages (CAR r 40E) | leave submissions 10 pages (SCR r 20); appeal submissions 30 pages excluding contents (SCR r 36) | |
+
+Every `1.` paragraph is numbered consecutively from 1 (HCR r 5.14, DCR r 5.17). Affidavits keep the last
+paragraph on the jurat's page, put initials boxes on each page before it (HCR r 9.76(4)) and add an exhibit note
+page per exhibit (HCR r 9.77). Supreme Court submissions get a generated table of contents (SCR r 36(1)).
 
 ## Te reo Māori court names
 
@@ -117,16 +123,15 @@ Tūranganui-a-Kiwa, Greymouth Māwhera, Hamilton Kirikiriroa, Invercargill Waih�
 Napier Ahuriri, Nelson Whakatū, New Plymouth Ngāmotu, Palmerston North Te Papaioea, Rotorua Te
 Rotorua-nui-a-Kahumatamomoe, Tauranga Tauranga Moana, Timaru Te Tihi-o-Maru, Wellington Te Whanganui-a-Tara,
 Whanganui Whanganui, Whangārei Whangārei-terenga-parāoa. The District Court uses the same table for its places
-until its own names are checked (`place_mi:` overrides one). The Supreme Court, Court of Appeal and District
-Court headings are not yet checked against those courts' rules.
+until its own names are checked (`place_mi:` overrides one). The Court of Appeal and Supreme Court headings are
+those their rules set out (CAR r 9(1), SCR r 8(1)); the District Court heading follows its judgments, not the 2017 form 2 (see [district-court/rules.md](district-court/rules.md)).
 
 ## What is still to verify
 
-1. **Court of Appeal, Supreme Court, District Court**: their own rules on the form of documents (the Court of
-   Appeal (Civil) Rules 2005, the Supreme Court Rules 2004, the District Court Rules 2014) and practice notes:
-   margins, page numbering, cover sheet, headings, page or word limits, and whether submissions need a
-   publication certificate. Change `typst/params.typ` and `eval.yaml` together, then each `rules.md`.
-2. **High Court practice notes**: anything they add for memoranda, submissions or electronic filing.
+1. **District Court**: the current District Court Rules 2014 (the version read is a 2017 reprint), above all the
+   form 2 heading and whether it now carries the te reo Māori court name.
+2. **Practice notes** of each court, including the electronic format practice notes (CAR r 10A, SCR r 10A):
+   anything they add on format, bookmarks, publication certificates or length.
 3. **Oaths and Declarations Act 1957**: the words of the oath or affirmation and of the jurat.
 4. **Real filed examples** for `usage/` (`FILED-EXAMPLE-<doctype>.pdf` with `SOURCE.md`): the Supreme Court
    publishes submissions in some cases, and litigants in public-interest cases often publish their pleadings.
@@ -134,8 +139,6 @@ Court headings are not yet checked against those courts' rules.
 ## For maintainers
 
 - `fb check <doc folder>` runs the repo's default gates with the court's `eval.yaml` (A4, its margins); a doc
-  folder's own `eval.yaml` adds to it (`high-court/synopsis-of-argument` sets the r 7.39(4) page limit). All
-  eleven folders pass.
-- `fb lint rules` reports the Court of Appeal, Supreme Court and District Court `rules.md` files as undated
-  until someone verifies them and adds the `Verified against ... on YYYY-MM-DD` line; the High Court's passes.
+  folder's own `eval.yaml` adds its page limit. All fourteen folders pass.
+- `fb lint rules` passes all four `rules.md` files (each has its `Verified against ... on` line).
 - Only the typst engine is built; the latex and docx engines are not.

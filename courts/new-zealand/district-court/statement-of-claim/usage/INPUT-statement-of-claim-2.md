@@ -1,13 +1,18 @@
 ---
 # Fictional sample: every party, fact and person is invented. Replace all of it.
+# District Courts Rules 2014 (reprint as at 4 January 2017) rr 5.13, 5.14 and form 2: the cover sheet carries only
+# the heading, the description, any next event date and Judge, and the foot details; each party with its place of
+# residence and occupation.
 place: Hamilton
 file_number: CIV-2027-019-000321
 parties:
   - names: [KAWAKAWA PLUMBING LIMITED]
+    description: a company having its registered office at Hamilton, plumbing and drainlaying contractor
     role: Plaintiff
   - names: [TAMA RĒWETI]
+    description: of Cambridge, builder
     role: Defendant
-title: Statement of claim
+title: Statement of claim of the plaintiff
 date: 5 July 2027
 foot:
   - label: Solicitor acting

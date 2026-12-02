@@ -4,9 +4,9 @@
 #import "/lib/typst/nz/nz-doc.typ": nz-document, split-frontmatter
 #import "/courts/new-zealand/district-court/typst/params.typ": params
 
-// Typeface: none confirmed in the rules yet (../../rules.md, FORM-003, unverified); Liberation Serif has Times New Roman's metrics.
+// Typeface: the District Courts Rules 2014 name none (../../rules.md, NZDC-FORM-003); Liberation Serif has Times New Roman's metrics.
 #let font-family = "Liberation Serif"
 
 #let src = read("/" + sys.inputs.at("sample", default: "courts/new-zealand/district-court/statement-of-claim/usage/INPUT-statement-of-claim-2.md"))
 #let (meta, body) = split-frontmatter(src)
-#nz-document(meta, body, court: "district-court", kind: "pleading", font: font-family, params: params)
+#nz-document(meta, body, court: "district-court", kind: "pleading", font: font-family, params: (..params, cover-only: true))  // DCR r 5.13(1)

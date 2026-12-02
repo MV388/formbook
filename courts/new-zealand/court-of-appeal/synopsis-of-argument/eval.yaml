@@ -1,0 +1,4 @@
+# CAR r 40E(3)(a): a synopsis must not be longer than 25 pages, including appendices, without a Judge's prior leave
+# (NZCA-CONT-002); the Registrar must reject a longer one (r 40E(4)). The cover sheet is counted.
+params:
+  page_limit: 25

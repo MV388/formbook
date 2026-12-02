@@ -4,9 +4,9 @@
 #import "/lib/typst/nz/nz-doc.typ": nz-document, split-frontmatter
 #import "/courts/new-zealand/court-of-appeal/typst/params.typ": params
 
-// Typeface: none confirmed in the rules yet (../../rules.md, FORM-003, unverified); Liberation Serif has Times New Roman's metrics.
+// Typeface: the Court of Appeal (Civil) Rules 2005 name none, only 12 point or larger (../../rules.md, NZCA-FORM-003); Liberation Serif has Times New Roman's metrics.
 #let font-family = "Liberation Serif"
 
-#let src = read("/" + sys.inputs.at("sample", default: "courts/new-zealand/court-of-appeal/submissions/usage/INPUT-submissions-2.md"))
+#let src = read("/" + sys.inputs.at("sample", default: "courts/new-zealand/court-of-appeal/notice-of-appeal/usage/INPUT-notice-of-appeal-2.md"))
 #let (meta, body) = split-frontmatter(src)
-#nz-document(meta, body, court: "court-of-appeal", kind: "submissions", font: font-family, params: params)
+#nz-document(meta, body, court: "court-of-appeal", kind: "application", font: font-family, params: params)
