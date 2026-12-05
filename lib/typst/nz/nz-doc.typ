@@ -165,6 +165,7 @@
   foot-size: 10pt,            // solicitor/counsel details at the foot of the first page
   foot-pitch: 12.5pt,         // their baseline-to-baseline distance
   toc: false,                 // a table of contents after the cover sheet (Supreme Court Rules 2004 r 36(1))
+  require-certificate: false, // a publication certificate on the cover (Supreme Court Submissions Practice Note 2023 para 6(2))
   title-size: 14pt,
   label-width: 38mm,          // UNDER / BETWEEN / AND column of the title of proceeding
   num-width: 12.5mm,          // hanging number column of a numbered paragraph
@@ -384,9 +385,15 @@
     title-of-proceeding(meta, p)
     v(16pt)
     title-block(meta, p)
-    if "certificate" in meta {
+    // `certificate: false` records that the Court has directed that no certificate is needed (SC Submissions
+    // Practice Note 2023 para 9); a doc folder with `require-certificate` refuses to render without one.
+    let cert = meta.at("certificate", default: none)
+    if cert == none and p.require-certificate {
+      panic("nz-document: this document needs a `certificate:` that it is suitable for publication (Supreme Court Submissions Practice Note 2023 para 6(2)); write `certificate: false` only if the Court has directed otherwise (para 9)")
+    }
+    if cert != none and cert != false {
       v(12pt)
-      block(width: 100%, stroke: 0.6pt, inset: 6pt, inl(meta.certificate))
+      block(width: 100%, stroke: 0.6pt, inset: 6pt, inl(cert))
     }
     v(1fr)
     foot-block(meta, p)

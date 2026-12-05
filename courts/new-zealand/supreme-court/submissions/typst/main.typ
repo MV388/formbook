@@ -9,4 +9,4 @@
 
 #let src = read("/" + sys.inputs.at("sample", default: "courts/new-zealand/supreme-court/submissions/usage/INPUT-submissions-2.md"))
 #let (meta, body) = split-frontmatter(src)
-#nz-document(meta, body, court: "supreme-court", kind: "submissions", font: font-family, params: (..params, toc: true))  // SCR r 36(1): a table of contents
+#nz-document(meta, body, court: "supreme-court", kind: "submissions", font: font-family, params: (..params, toc: true, require-certificate: true))  // SCR r 36(1): a table of contents; SC Submissions Practice Note 2023 para 6(2): publication certificate

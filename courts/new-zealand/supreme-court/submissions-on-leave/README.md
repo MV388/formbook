@@ -2,7 +2,7 @@
 
 Written submissions in support of (or in response to) an application for leave (r 20): not more than 10 pages (`eval.yaml`: `page_limit: 10`), setting out the facts, the points of law, the decision appealed against, why leave should be given, and counsel's preferred hearing dates.
 
-> **Checked against the Supreme Court Rules 2004** (version as at 14 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The Court's practice notes are not yet read.
+> **Checked against the Supreme Court Rules 2004** (version as at 14 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). And against its practice notes: the Supreme Court Submissions Practice Note 2023, the Civil Electronic Document Practice Note 2020 and the Senior Courts Civil Electronic Document Protocol 2019.
 
 | Path | What |
 |---|---|

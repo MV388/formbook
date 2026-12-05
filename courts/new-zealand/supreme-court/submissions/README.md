@@ -1,8 +1,8 @@
 # Supreme Court: submissions on appeal
 
-Written submissions on an appeal (r 36): a generated table of contents, then a summary of argument, a narrative of facts, the submissions and the relief sought with costs; not more than 30 pages excluding the table of contents (`eval.yaml`: `page_limit: 31`); with a list of authorities and a chronology alongside.
+Written submissions on an appeal (r 36): a generated table of contents, then a summary of argument, a narrative of facts, the submissions and the relief sought with costs; not more than 30 pages excluding the table of contents (`eval.yaml`: `page_limit: 31`); with a list of authorities and a chronology alongside. The cover carries counsel's certificate that the submissions are suitable for publication, without which the template will not render (Supreme Court Submissions Practice Note 2023 para 6(2)).
 
-> **Checked against the Supreme Court Rules 2004** (version as at 14 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The Court's practice notes are not yet read.
+> **Checked against the Supreme Court Rules 2004** (version as at 14 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). And against its practice notes: the Supreme Court Submissions Practice Note 2023, the Civil Electronic Document Practice Note 2020 and the Senior Courts Civil Electronic Document Protocol 2019.
 
 | Path | What |
 |---|---|

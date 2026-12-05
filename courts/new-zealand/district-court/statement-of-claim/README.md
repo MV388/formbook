@@ -2,7 +2,7 @@
 
 The document that starts a civil proceeding: the registry in English and te reo Māori and each party's place of residence and occupation in the heading (r 5.14, form 2), a cover sheet carrying only what r 5.13 allows, numbered paragraphs, the relief as a lettered `1)` list (r 5.30), interest with its basis and rate (r 5.29), signature, and the form 12 memorandum (r 5.47). File it with a [notice of proceeding](../notice-of-proceeding).
 
-> **Checked against the District Court Rules 2014** (version as at 23 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The Court's practice notes are not yet read.
+> **Checked against the District Court Rules 2014** (version as at 23 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The District Court has no current practice note on the form of civil documents.
 
 | Path | What |
 |---|---|

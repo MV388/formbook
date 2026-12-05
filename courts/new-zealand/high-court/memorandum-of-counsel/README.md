@@ -2,7 +2,7 @@
 
 Counsel's memorandum to the Court, e.g. for a judicial issues conference: "May it please the Court", numbered paragraphs, a proposed timetable as a table, counsel's signature.
 
-> **Checked against the High Court Rules 2016** (version as at 4 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The rules set no typeface, size or spacing; those are conventions. The High Court's practice notes on memoranda are not yet read.
+> **Checked against the High Court Rules 2016** (version as at 4 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The rules set no typeface, size or spacing; those are conventions. The High Court's practice notes prefer joint memoranda on the Commercial List and with a Proceeding Timeline (see ../rules.md, NZHC-CONT-011).
 
 | Path | What |
 |---|---|

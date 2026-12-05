@@ -2,7 +2,8 @@
 # Fictional sample: every party, fact, person, case and citation is invented. Replace all of it.
 # Supreme Court Rules 2004 r 36: a document with a table of contents (generated) setting out a summary of the
 # argument, a narrative of facts, the submissions and the relief sought (with any costs order), of no more than 30
-# pages excluding the table of contents, accompanied by a list of authorities and a chronology.
+# pages excluding the table of contents, accompanied by a list of authorities and a chronology. Supreme Court
+# Submissions Practice Note 2023 para 6(2): a certificate that the submissions are suitable for publication.
 file_number: SC 45/2028
 parties:
   - names: [KERERŪ DEVELOPMENTS LIMITED]
@@ -11,6 +12,7 @@ parties:
     role: Respondent
 title: Submissions for the appellant
 date: 2 August 2028
+certificate: "Counsel certify that, having made appropriate inquiries to ascertain whether these submissions contain any suppressed information, to the best of their knowledge the submissions are suitable for publication (that is, they do not contain any suppressed information)."
 foot:
   - label: Counsel for the appellant
     lines:

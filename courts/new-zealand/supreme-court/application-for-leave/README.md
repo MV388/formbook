@@ -2,7 +2,7 @@
 
 Notice of application for leave to bring a civil appeal, in form 1 (rr 12, 15): addressed to the Registrar, identifying the decision, with the specific grounds, why leave should be given under s 74 of the Senior Courts Act 2016, the judgment sought, the date and signature, and the address for service. Every line 12 point at 1.5 spacing (r 8(2)).
 
-> **Checked against the Supreme Court Rules 2004** (version as at 14 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The Court's practice notes are not yet read.
+> **Checked against the Supreme Court Rules 2004** (version as at 14 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). And against its practice notes: the Supreme Court Submissions Practice Note 2023, the Civil Electronic Document Practice Note 2020 and the Senior Courts Civil Electronic Document Protocol 2019.
 
 | Path | What |
 |---|---|

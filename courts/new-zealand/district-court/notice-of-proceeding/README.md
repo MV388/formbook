@@ -2,7 +2,7 @@
 
 Filed with every statement of claim (rr 5.25, 5.26): form 1, signed by the plaintiff or its solicitor, with the form's "Information for defendant(s)". The sample carries the form's own words; choose the statements that apply, and add the form's notice for a defendant served overseas where it applies.
 
-> **Checked against the District Court Rules 2014** (version as at 23 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The Court's practice notes are not yet read.
+> **Checked against the District Court Rules 2014** (version as at 23 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The District Court has no current practice note on the form of civil documents.
 
 | Path | What |
 |---|---|

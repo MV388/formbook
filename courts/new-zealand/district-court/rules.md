@@ -5,7 +5,7 @@ Alias `nzdc`. Scope: documents filed in civil proceedings, set by the templates 
 Verified against the District Court Rules 2014 (LI 2014/179), version as at 23 September 2026, on 2026-12-05.
 Re-check cadence: when the Rules Committee amends the District Court Rules, and at least annually (next routine review by 2027-12-05).
 
-Checked against the rule text: every row citing **DCR** below. Not yet read: the District Court's practice notes.
+Checked against the rule text: every row citing **DCR** below. The District Court has no current practice note on the form of civil documents (checked 2026-12-05).
 (An earlier check, on 2026-12-02, used a 2017 reprint; against the current version the only change to the rules
 these templates follow is that, since 1 April 2022, the registry is shown in English and te reo Māori.)
 
@@ -14,9 +14,9 @@ these templates follow is that, since 1 April 2022, the registry is shown in Eng
 | Tag | Source | URL |
 |---|---|---|
 | DCR | District Court Rules 2014 (LI 2014/179), version 111 as at 23 September 2026 (Parliamentary Counsel Office PDF): Part 5 rr 5.5 to 5.19 (form of documents, cover sheet, headings, foot of cover sheet), rr 5.25 and 5.26 and Schedule 2 form 1 (notice of proceeding), rr 5.28 to 5.30 (statement of claim), r 5.47 and form 12 (memorandum on first document), form 2 (general heading and the table of registry names) (file supplied by the user; URL in the pattern of the earlier version links) | https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2014/179/en/2026-09-23.pdf |
-| PN | District Court practice notes. Not yet read. | https://www.districtcourts.govt.nz/ |
+| PN | District Court practice notes, as listed by the Courts of New Zealand on 2026-12-05: protocols for remote participation (civil, family, criminal) and notices revoking historic practice notes; none on the form of civil documents | https://www.courtsofnz.govt.nz/going-to-court/practice-directions/practice-notes/district-court |
 
-Kinds: **M** = mandated by a rule. **C** = convention (the template's choice where the rules leave it open). **T** = project rule of this repo. **A** = author responsibility (content the filer supplies).
+Kinds: **M** = mandated by a rule (or, where a practice note is cited, by that practice note). **C** = convention (the template's choice where the rules leave it open). **T** = project rule of this repo. **A** = author responsibility (content the filer supplies).
 
 A document that does not comply with these rules may be received for filing only by leave of a Judge or the Registrar (r 5.5).
 

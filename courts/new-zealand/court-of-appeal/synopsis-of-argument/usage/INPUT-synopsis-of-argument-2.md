@@ -73,7 +73,9 @@ signature:
 
 # Relief
 
-1. The Trust asks that the appeal be allowed, that the declaration made in the High Court be set aside, and that a declaration be made that the Covenant permits no more than 1 dwellinghouse on each of the 4 lots shown on the 1974 plan, with costs.
+1. The Trust asks that the appeal be allowed, that the declaration made in the High Court be set aside, and that a declaration be made that the Covenant permits no more than 1 dwellinghouse on each of the 4 lots shown on the 1974 plan.
+
+1. The Trust seeks costs for a standard appeal on a band A basis, with usual disbursements, and an order that costs in the High Court be reconsidered in the light of this Court's judgment.
 
 [^1]: *Kererū Developments Ltd v Waitematā Hapori Trust* [2027] NZHC 9999 (the judgment) at [48].
 

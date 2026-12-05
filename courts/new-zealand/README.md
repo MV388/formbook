@@ -6,17 +6,21 @@ English and te reo Māori, the file number, the title of the proceeding (BETWEEN
 document and the solicitor's and counsel's details at its foot; consecutively numbered paragraphs; and the
 closing blocks the document needs (signature, address-for-service memorandum, jurat, exhibit notes).
 
-> **Status: checked against each court's rules** (2026-12-02; District Court and Oaths Act 2026-12-05; every requirement and its rule are in the court's
-> `rules.md`):
+> **Status: checked against each court's rules and practice notes** (rules 2026-12-02; District Court, Oaths Act
+> and practice notes 2026-12-05; every requirement and its source are in the court's `rules.md`):
 > - **High Court**: High Court Rules 2016, version as at 4 September 2026.
 > - **Court of Appeal**: Court of Appeal (Civil) Rules 2005, version as at 1 September 2024.
 > - **Supreme Court**: Supreme Court Rules 2004, version as at 14 September 2026.
 > - **District Court**: District Court Rules 2014, version as at 23 September 2026.
 > - **Affidavits**: the Oaths and Declarations Act 1957, version as at 27 November 2025 (the words of an
 >   affirmation and its jurat, s 4(3)).
+> - **Practice notes** current on 2026-12-05: the Senior Courts Civil Electronic Document Protocol 2019; the High
+>   Court's HCPN 2019/1, Proceeding Timeline and Commercial List notes; the Court of Appeal's Civil Appeals
+>   Practice Note 2022 and Electronic Document Practice Note 2019; the Supreme Court Submissions Practice Note
+>   2023 and Civil Electronic Document Practice Note 2020. The District Court has none on the form of civil
+>   documents.
 >
-> Not yet read: the courts' practice notes (including the electronic format practice notes under Court of Appeal
-> r 10A and Supreme Court r 10A). Where the rules set
+> Where the rules set
 > nothing (typeface; in the High Court and District Court, type size and line spacing), the template's choice is
 > a convention and says so. There is no real filed example in any `usage/` folder yet; every sample is fictional.
 
@@ -65,7 +69,7 @@ The same for every New Zealand document type. A file is a YAML header between `-
 | `date`, `date_label` | all | The date under the title, after `date_label` (default `Dated`; an affidavit uses `Sworn` or `Affirmed`); not printed on a High Court originating document or interlocutory application (HCR r 5.10). Also the date of the signature block unless `signature_date` is set. |
 | `next_event`, `judge` | all | "Next event date: ..." and "Judicial officer: ..." under the title (HCR r 5.10(1)(a)(iii), (iv)). |
 | `cover_lines` | all but High Court originating documents and applications | Further centred lines under the date, e.g. `"Hearing: 8 June 2027"`. |
-| `certificate` | all but High Court and District Court originating documents and applications | Boxed text on the first page, e.g. a certificate that submissions are suitable for publication. No rule read requires one. |
+| `certificate` | all but High Court and District Court originating documents and applications | Boxed text on the first page: the certificate that submissions are suitable for publication, required on Supreme Court appeal submissions, chronologies and outlines (Supreme Court Submissions Practice Note 2023 para 6(2); `submissions` will not render without it; `certificate: false` where the Court has directed otherwise). Not required in the other courts. |
 | `toc` | all | `true` adds a table of contents after the cover sheet (always on in Supreme Court `submissions`, r 36(1)). |
 | `foot` | all | The details at the foot of the first page: a list of `{label: Solicitor acting, lines: [...]}`, one column each. |
 | `signature` | all but affidavits | `{name: R Tane KC, role: Counsel for the plaintiff}`, or a list of them side by side; the name prints under the signature line (HCR r 5.6). Preceded by `Dated <date>` (`signature_date_label: "Date:"` changes the word; `signature_dated: false` drops the line). |
@@ -128,12 +132,16 @@ those of District Court Rules forms 1 and 2, which r 5.14(1)(b) requires (`dc-pl
 r 9(1), SCR r 8(1)). The District Court rules give no te reo Māori name for the court itself; "I te Kōti-ā-Rohe"
 is as District Court judgments print it (see [district-court/rules.md](district-court/rules.md)).
 
-## What is still to verify
+## What is still to do
 
-1. **Practice notes** of each court, including the electronic format practice notes (CAR r 10A, SCR r 10A):
-   anything they add on format, bookmarks, publication certificates or length.
-2. **Real filed examples** for `usage/` (`FILED-EXAMPLE-<doctype>.pdf` with `SOURCE.md`): the Supreme Court
-   publishes submissions in some cases, and litigants in public-interest cases often publish their pleadings.
+1. **Real filed examples** for `usage/` (`FILED-EXAMPLE-<doctype>.pdf` with `SOURCE.md`): the Supreme Court
+   publishes submissions online (Supreme Court Submissions Practice Note 2023 para 3), and litigants in
+   public-interest cases often publish their pleadings.
+2. **Hyperlinked cross-references**: the electronic document protocol asks that cross-references to the casebook,
+   written like [[301.0158]], be hyperlinked to the document. The templates print the reference but do not make
+   the link; add it in a PDF editor.
+3. **The High Court Proceeding Timeline** (general civil proceedings from 1 January 2026) is a Ministry of Justice
+   template and is not built here.
 
 ## For maintainers
 

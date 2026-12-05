@@ -2,7 +2,7 @@
 
 The written synopsis of argument on a civil appeal (r 40E): not longer than 25 pages including appendices (`eval.yaml`: `page_limit: 25`), every line at 1.5 spacing and 12 point, with a chronology of key dates as an appendix after the signature (`[signature]` marker).
 
-> **Checked against the Court of Appeal (Civil) Rules 2005** (version as at 1 September 2024); the rule for each feature is cited in [../rules.md](../rules.md). The Court's practice notes are not yet read.
+> **Checked against the Court of Appeal (Civil) Rules 2005** (version as at 1 September 2024); the rule for each feature is cited in [../rules.md](../rules.md). And against its practice notes: the Civil Appeals Practice Note 2022, the Electronic Document Practice Note 2019 and the Senior Courts Civil Electronic Document Protocol 2019.
 
 | Path | What |
 |---|---|
