@@ -17,7 +17,7 @@ deponent:
   name: Mere Hēnare
   of: Hastings
   occupation: company director
-oath: solemnly and sincerely affirm
+oath: affirm                  # "solemnly and sincerely affirm" (Oaths and Declarations Act 1957 s 4(3))
 jurat:
   place: Hastings
   when: this 2nd day of March 2027

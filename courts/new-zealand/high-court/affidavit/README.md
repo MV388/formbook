@@ -1,8 +1,8 @@
 # High Court: affidavit
 
-In the first person, with the deponent's full name, place of residence and occupation (r 9.76(1)); the jurat with the taker's statement of date, place and qualification (r 9.76(3)), the last paragraph kept on its page; initials boxes on each earlier page (r 9.76(4)); an exhibit note page per exhibit (r 9.77).
+In the first person, with the deponent's full name, place of residence and occupation (r 9.76(1)); the jurat with the taker's statement of date, place and qualification (r 9.76(3)), the last paragraph kept on its page; initials boxes on each earlier page (r 9.76(4)); an exhibit note page per exhibit (r 9.77). `oath: affirm` gives the statutory words of an affirmation and its jurat (Oaths and Declarations Act 1957 s 4(3)).
 
-> **Checked against the High Court Rules 2016** (version as at 4 September 2026); the rule for each feature is cited in [../rules.md](../rules.md). The rules set no typeface, size or spacing; those are conventions. The words of the oath, affirmation and jurat are not yet checked against the Oaths and Declarations Act 1957.
+> **Checked against the High Court Rules 2016** (version as at 4 September 2026) and the **Oaths and Declarations Act 1957** (version as at 27 November 2025); the rule for each feature is cited in [../rules.md](../rules.md).
 
 | Path | What |
 |---|---|

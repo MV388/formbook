@@ -19,9 +19,8 @@
 // ---------------------------------------------------------------------------------------------------------
 
 // High Court registries: English name -> te reo Māori name, as High Court Rules 2016, Schedule 1, form G 1
-// sets them out (r 5.11(1)(b)), version as at 4 September 2026. The District Court uses the same table until
-// its own names are verified. A filer can override any entry with `registry_mi:` (High Court) or `place_mi:`
-// (District Court) in the frontmatter.
+// sets them out (r 5.11(1)(b)), version as at 4 September 2026. A filer can override any entry with
+// `registry_mi:` in the frontmatter.
 #let place-names-mi = (
   "Auckland": "Tāmaki Makaurau",
   "Wellington": "Te Whanganui-a-Tara",
@@ -44,14 +43,77 @@
   "Greymouth": "Māwhera",
 )
 
+// District Court registries: English name -> te reo Māori name, as District Court Rules 2014, Schedule 2,
+// forms 1 and 2 set them out (r 5.14(1)(b)), version as at 23 September 2026: all 58. `place_mi:` overrides one.
+#let dc-place-names-mi = (
+  "Alexandra": "Manuherekia",
+  "Ashburton": "Hakatere",
+  "Auckland": "Tāmaki Makaurau",
+  "Blenheim": "Te Waiharakeke",
+  "Chatham Islands": "Wharekauri",
+  "Christchurch": "Ōtautahi",
+  "Dannevirke": "Tāmaki-nui-a-Rua",
+  "Dargaville": "Tākiwira",
+  "Dunedin": "Ōtepoti",
+  "Gisborne": "Tūranganui-a-Kiwa",
+  "Gore": "Maruawai",
+  "Greymouth": "Māwhera",
+  "Hamilton": "Kirikiriroa",
+  "Hastings": "Heretaunga",
+  "Huntly": "Rāhui Pōkeka",
+  "Hutt Valley": "Te Awakairangi",
+  "Hāwera": "Hāwera",
+  "Invercargill": "Waihōpai",
+  "Kaikohe": "Kaikohe",
+  "Kaikōura": "Kaikōura",
+  "Kaitaia": "Kaitaia",
+  "Levin": "Taitoko",
+  "Manukau": "Manukau",
+  "Marton": "Tūtaenui",
+  "Masterton": "Whakaoriori",
+  "Morrinsville": "Morenawhira",
+  "Napier": "Ahuriri",
+  "Nelson": "Whakatū",
+  "New Plymouth": "Ngāmotu",
+  "North Shore": "Ōkahukura",
+  "Oamaru": "Te Oha-a-Maru",
+  "Ohakune": "Ōhakune",
+  "Palmerston North": "Te Papaioea",
+  "Papakura": "Papakura",
+  "Porirua": "Porirua",
+  "Pukekohe": "Pukekohe",
+  "Queenstown": "Tāhuna",
+  "Rotorua": "Te Rotorua-nui-a-Kahumatamomoe",
+  "Ruatoria": "Ruatōrea",
+  "Taihape": "Taihape",
+  "Taumarunui": "Taumarunui",
+  "Taupō": "Taupō-nui-a-Tia",
+  "Tauranga": "Tauranga Moana",
+  "Te Awamutu": "Te Awamutu",
+  "Te Kuiti": "Te Kūiti",
+  "Thames": "Pārāwai",
+  "Timaru": "Te Tihi-o-Maru",
+  "Tokoroa": "Tokoroa",
+  "Waihi": "Waihī",
+  "Waipukurau": "Waipukurau",
+  "Wairoa": "Te Wairoa",
+  "Waitākere": "Waitākere",
+  "Wellington": "Te Whanganui-a-Tara",
+  "Westport": "Kawatiri",
+  "Whakatāne": "Whakatāne",
+  "Whanganui": "Whanganui",
+  "Whangārei": "Whangārei-terenga-parāoa",
+  "Ōpōtiki": "Ōpōtiki",
+)
+
 #let need(meta, key, who: "nz-document") = {
   if key not in meta { panic(who + ": missing required frontmatter field `" + key + "`") }
   meta.at(key)
 }
 
-#let mi-name(meta, key, place) = {
+#let mi-name(meta, key, place, table: place-names-mi) = {
   if key in meta { return meta.at(key) }
-  if place in place-names-mi { return place-names-mi.at(place) }
+  if place in table { return table.at(place) }
   panic("nz-document: no te reo Māori name known for `" + place + "`; give it as `" + key + ":` in the frontmatter")
 }
 
@@ -71,7 +133,7 @@
     let place = need(meta, "place")
     (
       english: ("IN THE DISTRICT COURT AT " + upper(place),),
-      maori: ("I TE KŌTI-Ā-ROHE KI " + upper(mi-name(meta, "place_mi", place)),),
+      maori: ("I TE KŌTI-Ā-ROHE KI " + upper(mi-name(meta, "place_mi", place, table: dc-place-names-mi)),),
     )
   } else {
     panic("nz-document: unknown court `" + court + "`")
@@ -399,17 +461,26 @@
   }))
 }
 
-/// Affidavit opening: "I, <name>, of <place>, <occupation>, swear:".
+/// `oath:` swear (the default) or affirm. An affirmation in writing begins "I, AB, of [specify], solemnly and
+/// sincerely affirm" (Oaths and Declarations Act 1957 s 4(3)); "affirm" gives those words. Any other text is
+/// printed as given.
+#let oath-words(meta) = {
+  let o = meta.at("oath", default: "swear")
+  if o == "affirm" { "solemnly and sincerely affirm" } else { o }
+}
+
+#let affirmed(meta) = not oath-words(meta).starts-with("swear")
+
+/// Affidavit opening: "I, <name>, of <place>, <occupation>, swear:" (HCR r 9.76(1)(a)-(b); ODA s 4(3)).
 #let deponent-line(meta, p) = {
   let d = need(meta, "deponent", who: "nz affidavit")
-  let oath = meta.at("oath", default: "swear")
-  par(first-line-indent: 0pt, [I, #text(weight: "bold", inl(need(d, "name"))), of #inl(need(d, "of")), #inl(need(d, "occupation")), #oath:])
+  par(first-line-indent: 0pt, [I, #text(weight: "bold", inl(need(d, "name"))), of #inl(need(d, "of")), #inl(need(d, "occupation")), #oath-words(meta):])
 }
 
 #let jurat-word(meta) = {
   let j = meta.at("jurat", default: (:))
   if "word" in j { return j.word }
-  if meta.at("oath", default: "swear").starts-with("swear") { "SWORN" } else { "AFFIRMED" }
+  if affirmed(meta) { "AFFIRMED" } else { "SWORN" }
 }
 
 /// Jurat: where and when sworn or affirmed, before whom; the deponent signs on the right.
@@ -421,7 +492,8 @@
     column-gutter: 12mm,
     {
       [#metadata("jurat") <nz-jurat>]
-      [#text(weight: "bold", jurat-word(meta)) at #inl(need(j, "place")) #inl(need(j, "when")) before me:]
+      // ODA s 4(3): the form instead of jurat for an affirmation is "Affirmed at [place, date] before me."
+      [#text(weight: "bold", jurat-word(meta)) at #inl(need(j, "place")) #inl(need(j, "when")) before me#if affirmed(meta) [.] else [:]]
       v(2.5 * p.single-pitch)
       line(length: 90%, stroke: 0.6pt)
       v(2pt)

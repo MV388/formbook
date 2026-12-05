@@ -1,6 +1,5 @@
 // The page numbers the District Court's rules fix, passed to lib/typst/nz/nz-doc.typ by every doc folder of the
-// court. Each value cites its row in ../rules.md (District Courts Rules 2014, reprint as at 4 January 2017: an
-// old version, to be re-checked against the current District Court Rules 2014).
+// court. Each value cites its row in ../rules.md (District Court Rules 2014, version as at 23 September 2026).
 #let params = (
   paper: "a4",              // NZDC-FORM-001: r 5.6(2)
   margin-left: 210mm / 4,   // NZDC-FORM-002: r 5.8(1), at least one-quarter of the width of the paper

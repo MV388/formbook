@@ -3,11 +3,11 @@
 Alias `nzhc`. Scope: documents filed in civil proceedings, set by the templates in this folder.
 
 Verified against the High Court Rules 2016 (LI 2016/225), version as at 4 September 2026, on 2026-12-02.
+Verified against the Oaths and Declarations Act 1957, version as at 27 November 2025, on 2026-12-05.
 Re-check cadence: when the Rules Committee publishes an amendment to the High Court Rules, and at least annually (next routine review by 2027-12-02).
 
-Checked against the rule text: every row citing **HCR** or a Schedule 1 form below. Not yet checked: the High
-Court's practice notes, and the Oaths and Declarations Act 1957 (the words of oaths and affirmations); rows
-that depend on them say so.
+Checked against the rule text: every row citing **HCR**, a Schedule 1 form or **ODA** below. Not yet checked:
+the High Court's practice notes; rows that depend on them say so.
 
 ## Sources
 
@@ -15,7 +15,7 @@ that depend on them say so.
 |---|---|---|
 | HCR | High Court Rules 2016 (LI 2016/225), version as at 4 September 2026 (Parliamentary Counsel Office PDF). Part 5 (rr 5.2 to 5.16 form of documents; rr 5.22 to 5.27 notice of proceeding and statement of claim; r 5.44 memorandum on first document; r 5.48 statement of defence), Part 7 (r 7.19 interlocutory applications; r 7.39 synopsis of argument), Part 8 (r 8.19 particular disclosure), Part 9 (rr 9.73, 9.76, 9.77 affidavits), Schedule 1 forms G 1, G 2, G 3, G 10, G 31, G 32 | https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2016/225/en/2026-09-04.pdf |
 | PN | High Court practice notes (Courts of New Zealand). Not yet read. | https://www.courtsofnz.govt.nz/going-to-court/practice-directions/ |
-| ODA | Oaths and Declarations Act 1957 (words of oaths and affirmations). Not yet read. | https://www.legislation.govt.nz/ |
+| ODA | Oaths and Declarations Act 1957, version as at 27 November 2025 (Parliamentary Counsel Office PDF supplied by the user): s 3 (form in which an oath is taken), s 4 (affirmation instead of oath; s 4(3) the written form and the form instead of jurat) | https://www.legislation.govt.nz/act/public/1957/0088/latest/whole.html |
 
 Kinds: **M** = mandated by a rule. **C** = convention (the template's choice where the rules leave it open). **T** = project rule of this repo. **A** = author responsibility (content the filer supplies).
 
@@ -64,7 +64,7 @@ IDs are stable. Never renumber; retire an ID by marking it `(withdrawn)`.
 | NZHC-CONT-007 | Affidavit: in the first person; the deponent's full name, occupation and place of residence; signed by the deponent; the taker signs after the deponent and states the date and place of swearing or affirming and the taker's qualification. Template: the opening line from `deponent:`; the jurat from `jurat:`. | HCR r 9.76(1), (3) | M |
 | NZHC-CONT-008 | An affidavit of more than 1 page is initialled by the deponent and the taker on each page, other than the cover sheet, before the page with the taker's statement. Template: 2 initials boxes at the right of the footer on those pages (`initials: true`). | HCR r 9.76(4) | M |
 | NZHC-CONT-009 | Exhibits marked with a distinguishing letter or number, annexed where practicable and not larger than A4, each identified by a note made on it and signed by the taker. Template: one exhibit note page per `exhibits:` entry, to go on or before the exhibit. | HCR r 9.77 | M |
-| NZHC-CONT-010 | A sworn affidavit is sworn under the Oaths and Declarations Act 1957 before an authorised person; an affirmed affidavit complies with that Act. The template's words "swear" / "solemnly and sincerely affirm" and "SWORN" / "AFFIRMED" are not yet checked against that Act. | HCR r 9.73; ODA (not read) | M (unverified wording) |
+| NZHC-CONT-010 | A sworn affidavit is sworn under the Oaths and Declarations Act 1957 before a person authorised to administer oaths (a lawyer, a Registrar or a Justice of the Peace in New Zealand, r 9.85); an affirmed affidavit complies with that Act, whose s 4(3) prescribes the words: an affirmation in writing begins "I, AB, of [specify], solemnly and sincerely affirm", and the form instead of jurat is "Affirmed at [place, date] before me." Template: `oath: affirm` prints those words, and the jurat of an affirmation reads "AFFIRMED at <place> <date> before me."; `oath: swear` (the default) prints "swear" and "SWORN at <place> <date> before me:", whose words the Act does not prescribe (convention). The taker's qualification defaults to "A Solicitor of the High Court of New Zealand" (`jurat.before` changes it). | HCR rr 9.73, 9.85; ODA ss 3, 4(3) | M (affirmation); C (oath wording) |
 | NZHC-CONT-011 | Memorandum of counsel: the rules on the form of documents (rr 5.3 to 5.16) apply; its contents are the filer's. Practice notes on memoranda for conferences not yet read. | HCR rr 5.3–5.16; PN (not read) | C |
 
 ## Not implemented

@@ -6,17 +6,17 @@ English and te reo Māori, the file number, the title of the proceeding (BETWEEN
 document and the solicitor's and counsel's details at its foot; consecutively numbered paragraphs; and the
 closing blocks the document needs (signature, address-for-service memorandum, jurat, exhibit notes).
 
-> **Status: checked against each court's rules on 2026-12-02** (every requirement and its rule are in the court's
+> **Status: checked against each court's rules** (2026-12-02; District Court and Oaths Act 2026-12-05; every requirement and its rule are in the court's
 > `rules.md`):
 > - **High Court**: High Court Rules 2016, version as at 4 September 2026.
 > - **Court of Appeal**: Court of Appeal (Civil) Rules 2005, version as at 1 September 2024.
 > - **Supreme Court**: Supreme Court Rules 2004, version as at 14 September 2026.
-> - **District Court**: District Courts Rules 2014, **reprint as at 4 January 2017**: an old version, before the
->   District Court Act 2016 and later amendments. Re-check it against the current District Court Rules 2014,
->   above all the heading (the 2017 form has no te reo Māori line).
+> - **District Court**: District Court Rules 2014, version as at 23 September 2026.
+> - **Affidavits**: the Oaths and Declarations Act 1957, version as at 27 November 2025 (the words of an
+>   affirmation and its jurat, s 4(3)).
 >
 > Not yet read: the courts' practice notes (including the electronic format practice notes under Court of Appeal
-> r 10A and Supreme Court r 10A) and the Oaths and Declarations Act 1957 (affidavit wording). Where the rules set
+> r 10A and Supreme Court r 10A). Where the rules set
 > nothing (typeface; in the High Court and District Court, type size and line spacing), the template's choice is
 > a convention and says so. There is no real filed example in any `usage/` folder yet; every sample is fictional.
 
@@ -27,7 +27,7 @@ closing blocks the document needs (signature, address-for-service memorandum, ju
 | [Supreme Court](supreme-court) (Te Kōti Mana Nui o Aotearoa) | `nzsc` | `application-for-leave`, `submissions-on-leave`, `submissions` |
 | [Court of Appeal](court-of-appeal) (Te Kōti Pīra o Aotearoa) | `nzca` | `notice-of-appeal`, `synopsis-of-argument` |
 | [High Court](high-court) (Te Kōti Matua o Aotearoa) | `nzhc` | `statement-of-claim`, `notice-of-proceeding`, `statement-of-defence`, `interlocutory-application`, `affidavit`, `memorandum-of-counsel`, `synopsis-of-argument` |
-| [District Court](district-court) (Te Kōti-ā-Rohe) | `nzdc` | `statement-of-claim` |
+| [District Court](district-court) (Te Kōti-ā-Rohe) | `nzdc` | `statement-of-claim`, `notice-of-proceeding` |
 
 The aliases are the courts' medium-neutral citation abbreviations ([2026] NZHC 1).
 
@@ -71,7 +71,7 @@ The same for every New Zealand document type. A file is a YAML header between `-
 | `signature` | all but affidavits | `{name: R Tane KC, role: Counsel for the plaintiff}`, or a list of them side by side; the name prints under the signature line (HCR r 5.6). Preceded by `Dated <date>` (`signature_date_label: "Date:"` changes the word; `signature_dated: false` drops the line). |
 | `address_for_service` | first document a party files | The memorandum at the end (HCR r 5.44), in the words of form G 10: `{party: the plaintiff, solicitor, firm, address, po_box, dx, fax, email}`. Without `solicitor` it is filed by the party in person (Statement A); with `agent` and `postal_address`, Statement C. |
 | `to` | applications | `[the Registrar of the High Court at Auckland, the defendant]`: printed as forms G 31 and G 32 set them out, "To the Registrar ..." then "and" / "To the defendant". |
-| `deponent`, `oath`, `jurat`, `exhibits` | affidavits | `deponent: {name, of, occupation}`; `oath: swear` or `solemnly and sincerely affirm`; `jurat: {place, when: "this 2nd day of March 2027", before}`; `exhibits: [{mark: MH-1, description}]`, one exhibit note page each. |
+| `deponent`, `oath`, `jurat`, `exhibits` | affidavits | `deponent: {name, of, occupation}`; `oath: swear` (default) or `oath: affirm` (prints the statutory "solemnly and sincerely affirm" and the jurat "Affirmed at ... before me.", Oaths and Declarations Act 1957 s 4(3)); `jurat: {place, when: "this 2nd day of March 2027", before}`; `exhibits: [{mark: MH-1, description}]`, one exhibit note page each. |
 
 ### Body (markdown)
 
@@ -91,7 +91,7 @@ The same for every New Zealand document type. A file is a YAML header between `-
 
 All of it is in [lib/typst/nz/nz-doc.typ](../../lib/typst/nz/nz-doc.typ); each court's numbers are in its `typst/params.typ`
 and mirrored in its `eval.yaml` for the checks. HCR = High Court Rules 2016, CAR = Court of Appeal (Civil) Rules
-2005, SCR = Supreme Court Rules 2004, DCR = District Courts Rules 2014.
+2005, SCR = Supreme Court Rules 2004, DCR = District Court Rules 2014.
 
 | | High Court | Court of Appeal | Supreme Court | District Court |
 |---|---|---|---|---|
@@ -122,18 +122,17 @@ requires: Auckland Tāmaki Makaurau, Blenheim Te Waiharakeke, Christchurch Ōtau
 Tūranganui-a-Kiwa, Greymouth Māwhera, Hamilton Kirikiriroa, Invercargill Waihōpai, Masterton Whakaoriori,
 Napier Ahuriri, Nelson Whakatū, New Plymouth Ngāmotu, Palmerston North Te Papaioea, Rotorua Te
 Rotorua-nui-a-Kahumatamomoe, Tauranga Tauranga Moana, Timaru Te Tihi-o-Maru, Wellington Te Whanganui-a-Tara,
-Whanganui Whanganui, Whangārei Whangārei-terenga-parāoa. The District Court uses the same table for its places
-until its own names are checked (`place_mi:` overrides one). The Court of Appeal and Supreme Court headings are
-those their rules set out (CAR r 9(1), SCR r 8(1)); the District Court heading follows its judgments, not the 2017 form 2 (see [district-court/rules.md](district-court/rules.md)).
+Whanganui Whanganui, Whangārei Whangārei-terenga-parāoa. The District Court's 58 registries in both languages are
+those of District Court Rules forms 1 and 2, which r 5.14(1)(b) requires (`dc-place-names-mi` in the library;
+`place_mi:` overrides one). The Court of Appeal and Supreme Court headings are those their rules set out (CAR
+r 9(1), SCR r 8(1)). The District Court rules give no te reo Māori name for the court itself; "I te Kōti-ā-Rohe"
+is as District Court judgments print it (see [district-court/rules.md](district-court/rules.md)).
 
 ## What is still to verify
 
-1. **District Court**: the current District Court Rules 2014 (the version read is a 2017 reprint), above all the
-   form 2 heading and whether it now carries the te reo Māori court name.
-2. **Practice notes** of each court, including the electronic format practice notes (CAR r 10A, SCR r 10A):
+1. **Practice notes** of each court, including the electronic format practice notes (CAR r 10A, SCR r 10A):
    anything they add on format, bookmarks, publication certificates or length.
-3. **Oaths and Declarations Act 1957**: the words of the oath or affirmation and of the jurat.
-4. **Real filed examples** for `usage/` (`FILED-EXAMPLE-<doctype>.pdf` with `SOURCE.md`): the Supreme Court
+2. **Real filed examples** for `usage/` (`FILED-EXAMPLE-<doctype>.pdf` with `SOURCE.md`): the Supreme Court
    publishes submissions in some cases, and litigants in public-interest cases often publish their pleadings.
 
 ## For maintainers

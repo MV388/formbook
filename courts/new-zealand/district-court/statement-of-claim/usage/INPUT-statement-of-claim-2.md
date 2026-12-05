@@ -1,6 +1,6 @@
 ---
 # Fictional sample: every party, fact and person is invented. Replace all of it.
-# District Courts Rules 2014 (reprint as at 4 January 2017) rr 5.13, 5.14 and form 2: the cover sheet carries only
+# District Court Rules 2014 rr 5.13, 5.14 and form 2: the cover sheet carries only
 # the heading, the description, any next event date and Judge, and the foot details; each party with its place of
 # residence and occupation.
 place: Hamilton

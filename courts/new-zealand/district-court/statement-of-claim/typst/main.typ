@@ -4,7 +4,7 @@
 #import "/lib/typst/nz/nz-doc.typ": nz-document, split-frontmatter
 #import "/courts/new-zealand/district-court/typst/params.typ": params
 
-// Typeface: the District Courts Rules 2014 name none (../../rules.md, NZDC-FORM-003); Liberation Serif has Times New Roman's metrics.
+// Typeface: the District Court Rules 2014 name none (../../rules.md, NZDC-FORM-003); Liberation Serif has Times New Roman's metrics.
 #let font-family = "Liberation Serif"
 
 #let src = read("/" + sys.inputs.at("sample", default: "courts/new-zealand/district-court/statement-of-claim/usage/INPUT-statement-of-claim-2.md"))
