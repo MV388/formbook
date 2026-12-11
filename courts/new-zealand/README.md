@@ -49,6 +49,11 @@ just build nzhc statement-of-claim ./claim.md             # -> ./claim.pdf
 
 Then look at every page of the PDF.
 
+**With an agent.** The `formbook-nz` skill ([skills/formbook-nz/SKILL.md](../../skills/formbook-nz/SKILL.md); install
+with `sh skills/install.sh ~/.claude/skills`) does all of this from a lawyer's draft: give Claude Code an unformatted
+Word document and ask for a compliant filing. It converts the draft, fills the template, renders and checks the PDF,
+proves every word of the draft is in it, and writes a compliance report citing the rule for each requirement.
+
 ## The markdown contract
 
 The same for every New Zealand document type. A file is a YAML header between `---` lines, then the body.

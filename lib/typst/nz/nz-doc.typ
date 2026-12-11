@@ -252,6 +252,27 @@
   out.join("\n")
 }
 
+
+/// (body, definitions): the markdown without its footnote definitions (a line `[^x]: ...` and the lines that
+/// continue it), and those definitions.
+#let split-footnote-defs(src) = {
+  let defs = ()
+  let rest = ()
+  let in-def = false
+  for line in src.split("\n") {
+    if line.match(regex("^\[\^[^\]]+\]:")) != none {
+      in-def = true
+      defs.push(line)
+    } else if in-def and (line.trim() == "" or line.starts-with("    ") or line.starts-with("\t")) {
+      defs.push(line)
+    } else {
+      in-def = false
+      rest.push(line)
+    }
+  }
+  (rest.join("\n"), defs.join("\n"))
+}
+
 /// (head, tail): the markdown before and from the last top-level numbered paragraph (an affidavit's last
 /// paragraph is kept on the page of its jurat). tail is none when there is no numbered paragraph.
 #let split-last-item(src) = {
@@ -660,14 +681,14 @@
       signature: ("void", attrs => signature-block(meta, p)),
     ),
   )
-  if kind == "affidavit" {
-    // the last numbered paragraph sticks to the jurat, so the jurat never stands on a page alone
-    let (head, tail) = split-last-item(renumber(body))
-    md(head)
-    if tail != none { block(sticky: true, above: gap + p.para-gap, below: 0pt, md(tail)) }
-  } else {
-    md(renumber(body))
-  }
+  // The last numbered paragraph (and what follows it) is kept on one page with the closing block, so a jurat or a
+  // signature never stands on a page alone. Footnote definitions, written at the end of the markdown, go to both
+  // parts, so each part's references resolve.
+  let keep = kind == "affidavit" or (not sig-placed and "signature" in meta)
+  let (main, defs) = split-footnote-defs(renumber(body))
+  let (head, tail) = if keep { split-last-item(main) } else { (main, none) }
+  md(head + "\n\n" + defs)
+  if tail != none { block(sticky: true, above: gap + p.para-gap, below: 0pt, md(tail + "\n\n" + defs)) }
 
   // ---- closing
   if kind == "affidavit" {

@@ -11,6 +11,8 @@ Use it when: the user wants a brief, complaint or memorandum formatted for a nam
 
 Do not use it for: contracts, letters, memos (not court filings); a court/doc type with no template when the user only wants a one-off (say so, offer to write the template).
 
+For New Zealand courts use the `formbook-nz` skill (`skills/formbook-nz/SKILL.md`): its templates, markdown conventions and checks differ.
+
 ## Setup (once per machine, no root)
 
 ```sh

@@ -25,5 +25,5 @@ for src in "$here"/*/; do
   echo "Installed the $name skill to $dest"
 done
 
-echo "Restart your agent, then ask it to format a court filing (/formbook) or to review a court's templates (/formbook-review)."
+echo "Restart your agent, then ask it to format a court filing (/formbook; New Zealand: /formbook-nz) or to review a court's templates (/formbook-review)."
 echo "The skills render with the templates in a formbook checkout: $(dirname "$here")"

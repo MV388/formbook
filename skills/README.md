@@ -3,11 +3,12 @@
 Two agent skills, one `SKILL.md` each:
 
 - `formbook/` (plus `reference/` notes it links to) teaches an agent to draft a court filing as markdown and render a court-compliant PDF from this repo's Typst templates, or to write a new template for a court or document type that is missing.
+- `formbook-nz/` turns a lawyer's draft (an unformatted Word document) into a New Zealand court document that meets the court's rules: it fills the `courts/new-zealand/` templates, renders the PDF, runs the checks, proves no word of the draft was lost, and writes a compliance report citing the rule for each requirement. Its scripts and regression tests are in `formbook-nz/scripts/` and `formbook-nz/tests/` (`sh skills/formbook-nz/tests/run.sh`).
 - `formbook-review/` walks a reviewing attorney's agent through reviewing one or more templates: render the samples, check each page against the court's current rules, record the attorney's verdict in each template's `attorney-reviews/`, and open a pull request with it. Attorneys become reviewers by opening a [reviewer issue](https://github.com/davidawad/formbook/issues/new?template=reviewer.yml); reviewers get merge rights on the repo.
 
 ## Install
 
-From a checkout of this repo, one command copies both skills into your agent's skills folder (it replaces older copies):
+From a checkout of this repo, one command copies all three skills into your agent's skills folder (it replaces older copies):
 
 ```sh
 sh skills/install.sh ~/.claude/skills

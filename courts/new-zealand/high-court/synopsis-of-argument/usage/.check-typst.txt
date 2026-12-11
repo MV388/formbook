@@ -1,2 +1,2 @@
 PASS
-7b2b61d6c64f1082677ec1cbc2b6db49ee5cd042706f36fca5c4d1a6aa89fe83  usage/OUTPUT-synopsis-of-argument-2.typst.pdf
+6dcc0869f011538f190222776965237594a76bfde12172cc80735a1b8e9aa963  usage/OUTPUT-synopsis-of-argument-2.typst.pdf
